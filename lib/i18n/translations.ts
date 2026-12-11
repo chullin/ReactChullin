@@ -257,7 +257,7 @@ export const translations = {
             ],
           },
           {
-            company: 'Sound Control Technology',
+            company: 'Sound Control Technologies',
             role: '軟體工程師',
             period: '2023 - 2024',
             desc: '開發智慧控制解決方案與裝置、Web 流程之間的系統整合平台。',
@@ -600,7 +600,7 @@ export const translations = {
             ],
           },
           {
-            company: 'Sound Control Technology',
+            company: 'Sound Control Technologies',
             role: 'Software Engineer',
             period: '2023 - 2024',
             desc: 'Developed smart control solutions and system integration platforms across device and web workflows.',
