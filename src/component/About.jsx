@@ -49,7 +49,7 @@ export default function About() {
                 <br />
                 <u>目前</u>｜鴻海精密工業，軟體工程師
                 <br />
-                - 維護與開發測試管理系統（TMS, Test Management System）
+                - 參與測試管理系統（TMS）的需求分析、功能規劃及部分功能開發，並與團隊合作串接 Dify API
                 <br />
                 - iPhone 測試腳本撰寫
                 <br />

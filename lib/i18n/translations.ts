@@ -146,7 +146,7 @@ export const translations = {
       educationTitle: '學歷背景',
       educationBody: '國立中正大學資訊工程研究所碩士。研究方向涵蓋 Transformer-based TTS 與嵌入式系統實作，致力於將先進 AI 技術導入實際硬體環境。',
       workTitle: '工作經驗',
-      workBody: '現任職於 Foxconn（鴻海精密），負責開發測試管理系統（TMS）、視覺導引機械手臂系統，以及離線式 AI 平台（Offline AI）的部署。',
+      workBody: '現任職於 Foxconn（鴻海精密），參與測試管理系統（TMS）的功能規劃與開發，也從事視覺導引機械手臂系統及離線 AI 平台部署相關工作。',
       techTitle: '核心技術',
       techBody: '熟悉 Python 自動化開發與 OpenCV 機械視覺。擅長使用 Docker、Linux、Ollama 與 Dify 建構邊緣運算與智慧代理方案。',
       learnMore: '了解更多',
@@ -166,7 +166,7 @@ export const translations = {
         {
           title: '測試管理系統（TMS）',
           category: '自動化',
-          description: '架構並重構集中化測試管理平台，將複雜分散的工廠測試流程與數據收集全面自動化，降低人工追蹤誤差與溝通成本，提升測試資料管理與決策效率。',
+          description: '參與既有測試管理系統的需求分析、功能規劃及部分功能開發，並與團隊合作串接 Dify API。',
         },
         {
           title: 'OpenCV 視覺自動化',
@@ -251,7 +251,7 @@ export const translations = {
             desc: '在工業規模場域推動 AI 應用整合與智慧製造開發。',
             achievements: [
               '規劃高資安隔離生產區域的離線 AI 部署架構。',
-              '優化內部測試管理系統（TMS），支援全球製造流程。',
+              '參與測試管理系統（TMS）的需求分析、功能規劃及部分功能開發，並與團隊合作串接 Dify API。',
               '赴班加羅爾協助為期 3 個月的技術轉移。',
               '開發基於 OpenCV 的機械手臂視覺校正流程。',
             ],
@@ -329,7 +329,7 @@ export const translations = {
           kicker: '製造現場軟體',
           summary: '將工廠測試流程與資料管理集中化，降低人工追蹤成本，讓測試狀態與問題回溯更清楚。',
           problem: '測試資料分散、人工溝通成本高，跨站點協作時容易產生資訊落差與維護負擔。',
-          role: '參與測試管理平台維護、流程優化、安全性強化與跨部門需求整合。',
+          role: '參與需求分析、功能規劃及部分功能開發，並與團隊合作串接 Dify API。',
           outcome: '提升測試資料管理效率，讓團隊能更快掌握異常、進度與系統狀態。',
         },
         {
@@ -491,7 +491,7 @@ export const translations = {
       educationTitle: 'Education',
       educationBody: 'M.S. in Computer Science and Information Engineering from National Chung Cheng University. My research covered Transformer-based TTS and embedded implementation, with a focus on bringing advanced AI into practical hardware environments.',
       workTitle: 'Experience',
-      workBody: 'I currently work at Foxconn, building Test Management Systems (TMS), vision-guided robotic workflows, and offline AI platforms for secure manufacturing environments.',
+      workBody: 'At Foxconn, I contribute to feature planning and development for the Test Management System (TMS) and work on vision-guided robotics and offline AI deployment.',
       techTitle: 'Core Skills',
       techBody: 'Experienced in Python automation and OpenCV machine vision, with hands-on work in Docker, Linux, Ollama, and Dify for edge computing and agentic AI workflows.',
       learnMore: 'Learn More',
@@ -511,7 +511,7 @@ export const translations = {
         {
           title: 'Test Management System (TMS)',
           category: 'Automation',
-          description: 'A centralized testing management platform that automates scattered factory testing workflows and data collection, reducing manual tracking errors and improving decision-making efficiency.',
+          description: 'Contributed to requirements analysis, feature planning, and development of selected features for the existing Test Management System. Worked with the team to integrate the Dify API.',
         },
         {
           title: 'OpenCV Vision Automation',
@@ -596,7 +596,7 @@ export const translations = {
             desc: 'Spearheading AI application integration and intelligent manufacturing development at industrial scale.',
             achievements: [
               'Architected offline AI deployment for high-security, air-gapped production zones.',
-              'Optimized internal Test Management Systems (TMS) for global manufacturing workflows.',
+              'Contributed to requirements analysis, feature planning, and development of selected TMS features, and worked with the team to integrate the Dify API.',
               'Traveled to Bengaluru to support a three-month technical transfer.',
               'Developed OpenCV-based robotic vision alignment for automated manufacturing lines.',
             ],
@@ -674,7 +674,7 @@ export const translations = {
           kicker: 'Manufacturing Software',
           summary: 'A centralized platform for factory testing workflows and data management, reducing manual tracking cost and improving traceability.',
           problem: 'Testing data was scattered, manual communication was expensive, and cross-site collaboration created information gaps and maintenance overhead.',
-          role: 'Contributed to platform maintenance, workflow optimization, security hardening, and cross-functional requirement alignment.',
+          role: 'Contributed to requirements analysis, feature planning, and development of selected features. Worked with the team to integrate the Dify API.',
           outcome: 'Improved test data management so teams can understand issues, progress, and system status faster.',
         },
         {
