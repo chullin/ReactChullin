@@ -53,7 +53,7 @@ export default function About() {
                 <br />
                 - 跨部門協調與專案支援
                 <br />
-                - 曾短期派駐印度富士康，協助建廠並代理測試課課長半年
+                - 曾短期派駐印度富士康，協助建廠並代理測試課課長 2 個月
                 <br />
                 <br />
                 <strong>技能專長</strong>
@@ -65,7 +65,7 @@ export default function About() {
                 <br />
                 <strong>未來職涯方向</strong>
                 <br />
-                軟體工程師、前端工程師
+                軟體工程師、AI 應用工程師、系統整合工程師、自動化工程師、Solutions Engineer
               </p>
             </div>
           </div>

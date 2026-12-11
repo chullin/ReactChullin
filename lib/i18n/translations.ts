@@ -21,7 +21,7 @@ export const translations = {
       languageSwitch: '切換語言',
       close: '關閉',
       contact: '聯絡我',
-      location: '高雄，台灣',
+      location: '目前長期外派深圳',
     },
     languagePrompt: {
       title: '這個網站支援中英文切換',
@@ -364,7 +364,7 @@ export const translations = {
       languageSwitch: 'Change language',
       close: 'Close',
       contact: 'Contact',
-      location: 'Kaohsiung, Taiwan',
+      location: 'Currently on a long-term assignment in Shenzhen',
     },
     languagePrompt: {
       title: 'This site supports English and Traditional Chinese',
@@ -487,7 +487,7 @@ export const translations = {
       titleName: 'Joseph Chen 陳憲億',
       subtitle: 'Joseph Chen, also known as 陳憲億, is an AI Application & Automation Engineer specializing in intelligent systems and smart manufacturing solutions.',
       educationTitle: 'Education',
-      educationBody: 'M.S. in Computer Science from National Chung Cheng University. My research covered Transformer-based TTS and embedded implementation, with a focus on bringing advanced AI into practical hardware environments.',
+      educationBody: 'M.S. in Computer Science and Information Engineering from National Chung Cheng University. My research covered Transformer-based TTS and embedded implementation, with a focus on bringing advanced AI into practical hardware environments.',
       workTitle: 'Experience',
       workBody: 'I currently work at Foxconn, building Test Management Systems (TMS), vision-guided robotic workflows, and offline AI platforms for secure manufacturing environments.',
       techTitle: 'Core Skills',
@@ -617,13 +617,13 @@ export const translations = {
         body: 'This site is not only my digital business card. It is also my technical knowledge base for AI applications, automation systems, and software engineering practice. My goal is to turn complex AI technology into practical solutions for industrial environments.',
         items: [
           {
-            degree: 'M.S. - Computer Science',
+            degree: 'M.S. - Computer Science and Information Engineering',
             school: 'National Chung Cheng University',
             period: '2020–2022',
             work: 'Research on Transformer-based Text-to-Speech Conversion and Embedded Implementation',
           },
           {
-            degree: 'B.S. - Computer Science',
+            degree: 'B.S. - Computer Science and Information Engineering',
             school: 'National Quemoy University',
             period: '2016–2020',
             work: 'Design of a LoRa-based Assistive Device for Elderly People with Dementia',
