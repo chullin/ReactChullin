@@ -589,7 +589,7 @@ export const translations = {
         experiences: [
           {
             company: 'Foxconn',
-            role: 'Software Engineer / AI Application',
+            role: 'Software Engineer',
             period: '2024 - Present',
             desc: 'Spearheading AI application integration and intelligent manufacturing development at industrial scale.',
             achievements: [
