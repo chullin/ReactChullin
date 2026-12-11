@@ -38,11 +38,13 @@ export default function About() {
                 <br />
                 <u>2023 年</u>｜Sound Control Technologies，軟體工程師
                 <br />
-                - 開發 Automated Multi-Interface Test & Control System
+                - 使用 Python 與 Tkinter 開發 Raspberry Pi 自動化測試介面
                 <br />
-                - 使用 Python 進行 GUI 開發與 Raspberry Pi 控制
+                - 使用 Python 實作 UART 與 I2C 通訊
                 <br />
-                - 負責系統測試與優化
+                - 維護既有測試軟體，排查問題並改善測試流程
+                <br />
+                - 與團隊合作整合 EDID 測試項目並更新測試程序
                 <br />
                 <br />
                 <u>目前</u>｜鴻海精密工業，軟體工程師
