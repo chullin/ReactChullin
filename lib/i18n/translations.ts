@@ -203,8 +203,8 @@ export const translations = {
             note: '為受限生產區域設計。',
           },
           {
-            title: '全球系統移轉',
-            desc: '帶領跨廠區技術移轉與系統遷移，把單點經驗轉成可複製的團隊能力。',
+            title: '跨廠區技術轉移',
+            desc: '具備跨廠區技術轉移的現場協作經驗。',
             note: '適合跨站點導入。',
           },
           {
@@ -252,7 +252,7 @@ export const translations = {
             achievements: [
               '規劃高資安隔離生產區域的離線 AI 部署架構。',
               '優化內部測試管理系統（TMS），支援全球製造流程。',
-              '透過技術移轉與遷移規劃支援 Bangalore 團隊建立。',
+              '赴班加羅爾協助為期 3 個月的技術轉移。',
               '開發基於 OpenCV 的機械手臂視覺校正流程。',
             ],
           },
@@ -546,8 +546,8 @@ export const translations = {
             note: 'Built for restricted production zones.',
           },
           {
-            title: 'Global System Transfer',
-            desc: 'Leading technical transfer and system migration work across sites, turning local know-how into repeatable team capability.',
+            title: 'Cross-site Technical Transfer',
+            desc: 'On-site collaboration experience supporting technical transfer across sites.',
             note: 'Designed for cross-site adoption.',
           },
           {
@@ -595,7 +595,7 @@ export const translations = {
             achievements: [
               'Architected offline AI deployment for high-security, air-gapped production zones.',
               'Optimized internal Test Management Systems (TMS) for global manufacturing workflows.',
-              'Supported Bangalore team establishment through technical transfer and migration planning.',
+              'Traveled to Bengaluru to support a three-month technical transfer.',
               'Developed OpenCV-based robotic vision alignment for automated manufacturing lines.',
             ],
           },
