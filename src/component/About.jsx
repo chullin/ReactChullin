@@ -36,7 +36,7 @@ export default function About() {
                 <br />
                 <strong>工作經歷</strong>
                 <br />
-                <u>2023 年</u>｜美商 Sound Control Technologies，軟體工程師
+                <u>2023 年</u>｜Sound Control Technologies，軟體工程師
                 <br />
                 - 開發 Automated Multi-Interface Test & Control System
                 <br />
