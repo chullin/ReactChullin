@@ -474,9 +474,9 @@ if __name__ == "__main__":
 
             <Link href="/blog/ai/ep09-tms" className="group p-5 bg-slate-50 hover:bg-purple-50 rounded-2xl border border-slate-100 transition-all flex flex-col justify-between">
               <div>
-                <p className="text-xs font-black text-purple-600 mb-1">應用結合實戰 EP.09</p>
-                <h4 className="font-black text-gray-900 text-sm group-hover:text-purple-600 transition-colors">TMS 測試管理系統重構</h4>
-                <p className="text-xs text-gray-500 mt-2 leading-relaxed">分享我們如何將這套離線 AI 能力，以安全合規的方式嵌入到工廠底層的核心測試排程管理系統中。</p>
+                <p className="text-xs font-black text-purple-600 mb-1">重構教學 EP.09</p>
+                <h4 className="font-black text-gray-900 text-sm group-hover:text-purple-600 transition-colors">TMS 漸進式重構</h4>
+                <p className="text-xs text-gray-500 mt-2 leading-relaxed">用假想的測試管理系統示範如何維持既有 API 相容並分階段驗證重構。</p>
               </div>
               <span className="text-[10px] font-black text-purple-500 mt-4 flex items-center gap-1">
                 開始閱讀 <ArrowRight size={10} />

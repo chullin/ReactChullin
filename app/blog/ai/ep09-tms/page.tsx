@@ -25,8 +25,8 @@ import BlogRelatedPosts from '@/components/blog/BlogRelatedPosts';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Test Management System (TMS) | Legacy System 重構實戰 | Joseph Chen',
-  description: '分享如何在不中斷實驗室運作的前提下，重構一套每天被大量使用的測試管理系統。',
+  title: 'Test Management System (TMS) | 漸進式重構教學 | Joseph Chen',
+  description: '以假想的測試管理系統為例，說明如何維持既有 API 相容、拆分程式責任並分階段驗證重構。',
   alternates: {
     canonical: 'https://chullin.tw/blog/ai/ep09-tms',
   },
@@ -71,11 +71,10 @@ export default function AiEP09Page() {
             </div>
             <h1 className="text-4xl sm:text-5xl font-black text-white leading-tight mb-4">
               Test Management System (TMS)<br />
-              <span className="text-blue-300 text-3xl sm:text-4xl">從 Legacy Code 到實驗室核心基礎設施</span>
+              <span className="text-blue-300 text-3xl sm:text-4xl">遺留系統的漸進式重構教學</span>
             </h1>
             <p className="text-blue-200 text-lg font-medium max-w-2xl mx-auto leading-relaxed">
-              從維護上萬行 legacy code，到逐步推動 Python3 與 React 現代化遷移。<br />
-              這篇文章分享我如何在不中斷實驗室運作的前提下，重構一套每天被大量使用的測試管理系統。
+              以假想的測試管理系統為例，說明如何維持既有 API 相容、拆分程式責任並分階段驗證重構。
             </p>
           </FadeIn>
         </div>
@@ -90,10 +89,6 @@ export default function AiEP09Page() {
             </div>
             <div>
               <p className="font-black text-gray-900">Joseph Chen</p>
-              <div className="flex items-center gap-1.5 text-gray-400 text-sm">
-                <Calendar size={13} />
-                <span>2024 - 2025</span>
-              </div>
             </div>
           </div>
           <div className="flex items-center gap-4 text-gray-500 text-sm font-medium">
@@ -106,37 +101,40 @@ export default function AiEP09Page() {
         <section className="space-y-6">
           <h2 className="text-3xl font-black text-gray-900 border-l-4 border-blue-600 pl-4">這篇文章要解決什麼問題</h2>
           <p className="text-gray-700 leading-relaxed font-medium">
-            在硬體測試與手機量產實驗室中，每天都有成百上千個測試項目在同時進行。在系統化之前，這些測試計畫、執行進度、Bug 追蹤與最終測試報告，全部依賴 Excel 試算表或口頭追蹤。
+            假設一間硬體測試實驗室原本靠試算表與口頭交接，追蹤測試計畫、執行進度、問題和報告。
           </p>
           <p className="text-gray-700 leading-relaxed font-medium">
             這會帶來致命的痛點：試算表在多個工程師之間被反覆複製與修改，導致版本極度混亂；測試結果丟失、機台狀態衝突、資訊更新不同步，甚至客戶與工廠的測試規格對不上。
           </p>
           <p className="text-gray-700 leading-relaxed font-medium">
-            為了解決這些問題，工廠在幾年前上線了一套 **測試管理系統 (Test Management System, 簡稱 TMS)**。然而，隨著業務快速擴張，這套系統也積累了龐大的技術債：舊版 Python 2.7 加上幾萬行揉雜了 SQL、業務邏輯與前端網頁渲染的遺留代碼 (Legacy Code)。
+            在這個示例中，實驗室後來導入測試管理系統（Test Management System，簡稱 TMS）。隨著功能增加，原有的 Python 模組逐漸把 SQL、業務邏輯和畫面渲染混在一起，讓每次修改都難以獨立驗證。
           </p>
           <p className="text-gray-700 leading-relaxed font-medium">
-            這篇文章要探討的是：<strong>當我們面對一套沒有任何單元測試、高耦合度、卻同時支撐著產線數百位工程師每天日常運作的核心 Legacy 系統時，要如何安全、無痛、零停機地進行漸進式重構？</strong>
+            實驗室仍需要使用既有系統。<strong>如何把修改拆成可以分開驗證和回復的小步驟，降低中斷風險？</strong>
+          </p>
+          <p className="text-gray-700 leading-relaxed">
+            我在鴻海的實際 TMS 工作包括參與需求分析、功能規劃及部分功能開發，並與團隊合作串接 Dify API。
           </p>
         </section>
 
         <hr className="border-gray-100 opacity-50" />
 
-        {/* 3. 真實案例或 Joseph 的經驗 */}
+        {/* 3. 教學情境 */}
         <section className="space-y-6">
-          <h2 className="text-3xl font-black text-gray-900 border-l-4 border-blue-600 pl-4">真實案例與 Joseph 的重構經歷</h2>
+          <h2 className="text-3xl font-black text-gray-900 border-l-4 border-blue-600 pl-4">教學情境：更新測試報告上傳功能</h2>
           <p className="text-gray-700 leading-relaxed">
-            當我剛接手這套 TMS 系統時，心中只有四個字：「如履薄冰」。系統已經運行了四年多，資料庫 Schema 裡充斥著許多沒有外鍵約束的寬表，資料夾中甚至隨處可見 `view_backup_2023.py` 或 `helper_final_fixed.py` 這類的遺留產物。
+            假設測試團隊要更新報告上傳的驗證規則。現有的 API 同時負責解析資料、執行驗證和寫入資料庫，舊機台仍依賴原本的請求及回應格式。
           </p>
           <p className="text-gray-700 leading-relaxed">
-            此時，實驗室的測試經理跑來跟我說：「我們下週要對接客戶最新的自動化測試排程，需要修改資料上傳的 API。但我們不能接受系統停機，因為產線 24 小時都有人在輸入 iPhone 測試數據。」
+            可以先記錄現有 API 可接受的輸入、預期回應和資料寫入結果，作為相容性測試的依據。
           </p>
           <div className="bg-blue-50 rounded-2xl p-6 border border-blue-100 text-blue-950 space-y-3">
-            <p className="font-bold">💡 現場血淚經驗：接手核心系統，最重要不是炫技，而是不讓流程中斷</p>
+            <p className="font-bold">先固定既有 API 的輸入與輸出</p>
             <p className="text-sm leading-relaxed">
-              我一開始也曾想過把整套系統用 FastAPI + Next.js 全面重寫，但很快在現場理智了下來。系統背後連接著無數台自動化測試儀器、條碼掃描槍與客戶端的 API。一旦大改，任何一個接口的微小差異都可能導致整個產線的測試流程瞬間停擺，造成的產值損失是以小時計算的。
+              先把驗證移到 Service 層、把資料存取移到 Repository 層。保留原有 API，逐項對照重構前後的回應和資料寫入結果。
             </p>
             <p className="text-sm leading-relaxed font-semibold">
-              後來，我採用了「絞殺者模式 (Strangler Pattern)」：不破壞既有舊接口的運行，但在底層引入新的 Repository 與 Service 抽象層。每當需要修改或新增某個測試階段的業務邏輯時，我們就將舊代碼逐步引導至新架構中。這樣既能逐步淘汰髒代碼，又能保證產線天天順暢運作。
+              絞殺者模式（Strangler Pattern）可以將不同功能逐步導向新實作。每次切換都先驗證受影響的流程，並保留切回舊實作的方式。
             </p>
           </div>
         </section>
@@ -147,7 +145,7 @@ export default function AiEP09Page() {
         <section className="space-y-6">
           <h2 className="text-3xl font-black text-gray-900 border-l-4 border-blue-600 pl-4">核心概念解釋：遺留系統診斷與重構路徑</h2>
           <p className="text-gray-700 leading-relaxed">
-            在對 TMS 進行手術前，必須先理清資料與任務是如何流轉的。以下是這套現代化 TMS 的核心任務流轉與同步架構：
+            下圖用一條示例流程標出從排程到看板的資料流向，方便辨識每項變更可能影響的環節。
           </p>
 
           {/* Flowchart 區塊 - 使用 Tailwind 繪製 */}
@@ -182,7 +180,7 @@ export default function AiEP09Page() {
           </div>
 
           <p className="text-gray-700 leading-relaxed">
-            重構過程中，我們重點解決了三大核心技術債務：
+            在這個情境中，可以分三步處理技術債。
           </p>
           <ul className="space-y-3 pl-6 text-gray-700 list-disc">
             <li><strong>解耦業務邏輯 (Decoupling)</strong>：將原本在 Controller 中直接用 Raw SQL 查詢與手動 JSON 拼裝的邏輯，抽離成獨立的 Service 層，便於未來單元測試。</li>
@@ -195,9 +193,9 @@ export default function AiEP09Page() {
 
         {/* 5. 程式碼範例 */}
         <section className="space-y-6">
-          <h2 className="text-3xl font-black text-gray-900 border-l-4 border-blue-600 pl-4">程式碼實戰：重構高耦合資料操作</h2>
+          <h2 className="text-3xl font-black text-gray-900 border-l-4 border-blue-600 pl-4">程式碼示例：拆分測試報告上傳的責任</h2>
           <p className="text-gray-700 leading-relaxed">
-            這裡我們用真實遇到的「上傳測試報告」功能為例。第一段是重構前的典型代碼，資料庫連結與格式解析混雜在一起；第二段是引入 Service 與單元測試防護後的結構。
+            第一段示範格式解析和資料庫操作混在同一個處理函式時的寫法。第二段示範如何拆開資料存取與驗證，讓驗證邏輯可以獨立測試。
           </p>
 
           <div className="space-y-4">
@@ -335,7 +333,7 @@ class TestReportService:
                 </tr>
                 <tr className="hover:bg-slate-50/80">
                   <td className="px-6 py-4 font-bold text-gray-900">漸進式重構 (Incremental Strangler)</td>
-                  <td className="px-6 py-4 text-green-700">風險極低、隨時可部分上線交付、產線運作不受干擾</td>
+                  <td className="px-6 py-4 text-green-700">可分批驗證與交付，縮小每次切換的影響範圍</td>
                   <td className="px-6 py-4 text-red-700">新舊代碼會共存一段時間、開發人員需同時維護兩套邏輯</td>
                   <td className="px-6 py-4 text-slate-700">核心業務系統、產線不可中斷、邏輯複雜且文件缺失的系統</td>
                 </tr>
@@ -361,7 +359,7 @@ class TestReportService:
               <div>
                 <h4 className="font-bold text-gray-900 text-lg">直接刪除「看似無用」的反射或動態代碼</h4>
                 <p className="text-gray-600 text-sm mt-1 leading-relaxed">
-                  在一次程式碼清理中，我看到幾個 Python 檔案內有定義了十幾個沒被任何地方呼叫的 helper 函數，於是順手把他們刪除了。沒想到隔天一早，某個老舊測試機台在上傳報告時報錯。排查後才發現，舊系統竟然是用字串反射方式 `globals()[dynamic_func_name]()` 來動態呼叫那些函數。
+                  假設報告上傳流程會用 `globals()[dynamic_func_name]()` 動態呼叫處理函式。單靠靜態搜尋可能找不到呼叫端，刪除函式後，使用該功能的舊機台就可能上傳失敗。
                   <br />
                   <strong>正解：</strong> 對沒有靜態依賴關係的代碼，刪除前必須在全局進行文字搜尋，並配合日誌檢索，確保無動態反射呼叫後才可移除。
                 </p>
@@ -373,7 +371,7 @@ class TestReportService:
               <div>
                 <h4 className="font-bold text-gray-900 text-lg">直接變更核心資料表欄位結構 (Database Schema)</h4>
                 <p className="text-gray-700 text-sm mt-1 leading-relaxed">
-                  為了優化性能，我將測試紀錄表 `test_records` 中的一個欄位從字串型別改為整數型別。本以為修改了對應的 Django Model 就大功告成，但部署後當場導致其他自動化腳本寫入報錯，因為那些腳本仍繞過 ORM 直接用 raw DB connection 寫入字串。
+                  假設重構需要把 `test_records` 的某個欄位從字串改為整數。即使 Django Model 已更新，繞過 ORM 的舊腳本仍可能嘗試寫入字串，導致寫入失敗。
                   <br />
                   <strong>正解：</strong> 資料庫重構應遵循「Add, Migrate, Deprecate」三步法：先新增新欄位，同步寫入雙邊欄位，將歷史數據遷移完畢，修改所有讀取端後，最後才刪除舊欄位。
                 </p>
@@ -412,14 +410,14 @@ class TestReportService:
         <section className="space-y-6">
           <h2 className="text-3xl font-black text-gray-900 border-l-4 border-blue-600 pl-4">與本系列其他文章的關聯</h2>
           <p className="text-gray-700 leading-relaxed">
-            這篇 TMS 系統的現代化實戰，與我們在自動化與 AI 部署的其他技術密不可分：
+            若測試管理系統還需要整合 AI 或視覺工具，可以延伸閱讀這兩個主題。
           </p>
           <div className="grid sm:grid-cols-2 gap-4">
             <Link href="/blog/ai/ep01-airgapped-intro" className="group p-5 bg-slate-50 hover:bg-blue-50 rounded-2xl border border-slate-100 transition-all flex flex-col justify-between">
               <div>
                 <p className="text-xs font-black text-blue-600 mb-1">系列前置篇 EP.01</p>
                 <h4 className="font-black text-gray-900 text-sm group-hover:text-blue-600 transition-colors">Air-gapped AI 部署架構</h4>
-                <p className="text-xs text-gray-500 mt-2 leading-relaxed">了解工廠內網物理隔離對系統架構設計的硬性限制，這也是 TMS 伺服器部署時必須遵循的安全基線。</p>
+                <p className="text-xs text-gray-500 mt-2 leading-relaxed">了解網路隔離如何影響本地 AI 應用的部署。</p>
               </div>
               <span className="text-[10px] font-black text-blue-500 mt-4 flex items-center gap-1">
                 開始閱讀 <ArrowRight size={10} />
@@ -430,7 +428,7 @@ class TestReportService:
               <div>
                 <p className="text-xs font-black text-blue-600 mb-1">系列下一篇 EP.10</p>
                 <h4 className="font-black text-gray-900 text-sm group-hover:text-blue-600 transition-colors">OpenCV 視覺自動化</h4>
-                <p className="text-xs text-gray-500 mt-2 leading-relaxed">看我們如何將 OpenCV 的視覺判定數據動態回傳，並透過 API 與本篇 TMS 進行測試進度與異常狀態的自動化對接。</p>
+                <p className="text-xs text-gray-500 mt-2 leading-relaxed">了解 OpenCV 如何用於測試設備的視覺定位與座標校正。</p>
               </div>
               <span className="text-[10px] font-black text-blue-500 mt-4 flex items-center gap-1">
                 開始閱讀 <ArrowRight size={10} />
@@ -450,10 +448,10 @@ class TestReportService:
             </div>
             <div className="space-y-4 text-gray-700 leading-relaxed font-medium">
               <p>
-                重構並不是要把所有舊代碼全部重寫一遍，而是以最小的成本，讓系統具備持續演進的能力。
+                將重構拆成小步驟，讓每次修改都能獨立驗證。
               </p>
               <p>
-                在 TMS 重構實戰中，我們透過逐步引導、解耦 Repository-Service 層以及嚴格的格式驗證，成功在零停機的前提下，將這個曾經脆弱的 Legacy 系統轉變為支撐產線高強度測試的核心引擎。這說明了在複雜商業現場，穩健、務實的工程方法永遠重於盲目的技術追新。
+                以報告上傳為例，先驗證既有 API 的行為，再拆分資料存取與驗證邏輯。每次切換前先做回歸測試，並準備好回復路徑。
               </p>
             </div>
           </div>
@@ -483,8 +481,8 @@ class TestReportService:
         {JSON.stringify({
           "@context": "https://schema.org",
           "@type": "BlogPosting",
-          "headline": "Test Management System (TMS) | Legacy System 重構實戰",
-          "description": "分享如何在不中斷實驗室運作的前提下，重構一套每天被大量使用的測試管理系統。",
+          "headline": "Test Management System (TMS) | 漸進式重構教學",
+          "description": metadata.description,
           "author": {
             "@type": "Person",
             "name": "陳憲億 Joseph Chen"

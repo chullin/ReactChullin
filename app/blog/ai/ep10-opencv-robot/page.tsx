@@ -434,7 +434,7 @@ if __name__ == "__main__":
               <div>
                 <p className="text-xs font-black text-cyan-600 mb-1">系列前置篇 EP.09</p>
                 <h4 className="font-black text-gray-900 text-sm group-hover:text-cyan-600 transition-colors">TMS 測試管理系統</h4>
-                <p className="text-xs text-gray-500 mt-2 leading-relaxed">看看我們如何將本篇 OpenCV 取得的動態點擊與測試進度結果，即時上傳並同步到 TMS 數據庫，完成完整的流程控制。</p>
+                <p className="text-xs text-gray-500 mt-2 leading-relaxed">用假想的測試報告上傳流程，了解如何維持 API 相容並逐步重構 TMS。</p>
               </div>
               <span className="text-[10px] font-black text-cyan-500 mt-4 flex items-center gap-1">
                 開始閱讀 <ArrowRight size={10} />

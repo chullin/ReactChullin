@@ -1094,8 +1094,8 @@ export const series: Series[] = [
             ep: "EP.10"
       },
       {
-            title: "Test Management System (TMS) | Legacy System 重構實戰",
-            subtitle: "分享如何在不中斷實驗室運作的前提下，重構一套每天被大量使用的測試管理系統。",
+            title: "Test Management System (TMS) | 漸進式重構教學",
+            subtitle: "以假想的測試管理系統為例，說明如何維持既有 API 相容、拆分程式責任並分階段驗證重構。",
             date: "2026",
             author: "Joseph Chen",
             href: "/blog/ai/ep09-tms",

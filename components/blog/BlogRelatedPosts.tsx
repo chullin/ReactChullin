@@ -19,7 +19,7 @@ const ALL_POSTS: Record<string, Post[]> = {
     { title: 'AI 離線部署系列 EP.01：架構簡介', href: '/blog/ai/ep01-airgapped-intro', description: '探討無網路環境下部署 AI 的挑戰。' },
     { title: 'TTS 模型語音合成技術', href: '/blog/ai/ep05-tts-models', description: '深度解析語音合成技術發展。' },
     { title: 'LoRA 參數高效微調', href: '/blog/ai/ep07-finetune-lora', description: '輕量化模型微調實戰指南。' },
-    { title: 'Test Management System (TMS)', href: '/blog/ai/ep09-tms', description: 'Legacy System 重構與現代化。' },
+    { title: 'Test Management System (TMS)', href: '/blog/ai/ep09-tms', description: '測試管理系統的漸進式重構教學。' },
     { title: 'OpenCV Vision Automation', href: '/blog/ai/ep10-opencv-robot', description: '智慧化視覺辨識與座標映射。' },
   ],
   'system-design': [
