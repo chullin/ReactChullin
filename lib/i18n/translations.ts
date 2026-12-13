@@ -182,7 +182,7 @@ export const translations = {
         imageAlt: 'Joseph Chen 個人形象照',
       },
       stats: [
-        { label: '全球規模', value: '3+', sub: '技術移轉' },
+        { label: '赴班加羅爾', value: '3 次', sub: '累計約半年' },
         { label: '部署環境', value: '100%', sub: '隔離網路安全' },
         { label: 'AI 解決方案', value: '5+', sub: '生產系統' },
         { label: '學術背景', value: 'CS', sub: '國立中正大學' },
@@ -513,7 +513,7 @@ export const translations = {
         imageAlt: 'Joseph Chen portrait',
       },
       stats: [
-        { label: 'Global Scale', value: '3+', sub: 'Technical Transfers' },
+        { label: 'Bengaluru', value: '3 trips', sub: 'About six months total' },
         { label: 'Deployment', value: '100%', sub: 'Air-gap Security' },
         { label: 'AI Solutions', value: '5+', sub: 'Production Systems' },
         { label: 'Academic', value: 'CS', sub: 'National Chung Cheng University' },
