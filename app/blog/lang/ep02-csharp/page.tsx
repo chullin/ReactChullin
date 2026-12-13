@@ -73,7 +73,7 @@ export default function LangEP02Page() {
           </div>
           <div className="flex items-center gap-4 text-gray-500 text-sm font-medium">
             <div className="flex items-center gap-1.5"><Clock size={16} /><span>15 min read</span></div>
-            <div className="flex items-center gap-1.5"><Eye size={16} /><span>TMS 專案實戰</span></div>
+            <div className="flex items-center gap-1.5"><Eye size={16} /><span>C# 與 ASP.NET 教學</span></div>
           </div>
         </div>
 
@@ -84,7 +84,7 @@ export default function LangEP02Page() {
               <div className="flex items-start gap-4">
                 <Quote size={28} className="text-violet-300 shrink-0 mt-1" />
                 <p className="text-gray-700 text-lg leading-relaxed italic font-medium">
-                  在鴻海的 TMS 專案裡用過 ASP.NET，第一次看到 LINQ 的時候以為在看 SQL，後來才發現它是 C# 的內建語言整合查詢——比 Python 的 list comprehension 還強大。
+                  假設要用 ASP.NET 建立一個待辦事項 API，可以用 C# 的 LINQ 篩選未完成的項目，再依到期日排序。本文用這類教學情境介紹型別系統、LINQ 和 Web API 設計。
                 </p>
               </div>
             </div>
