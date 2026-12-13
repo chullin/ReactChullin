@@ -13,7 +13,7 @@ const skillGroups = [
   },
   {
     icon: <Workflow size={18} />,
-    skills: ["Python", "Tkinter", "OpenCV", "Test Tools"],
+    skills: ["Python", "Tkinter", "Test Tools"],
     color: "text-orange-700",
     bg: "bg-orange-50"
   },

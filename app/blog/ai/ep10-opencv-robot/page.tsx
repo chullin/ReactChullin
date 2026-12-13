@@ -26,7 +26,7 @@ import BlogRelatedPosts from '@/components/blog/BlogRelatedPosts';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'OpenCV XY Vision Automation | 智慧化視覺辨識與自動化操作系統 | Joseph Chen',
+  title: 'OpenCV XY Vision Automation | 手機螢幕按鈕辨識教學 | Joseph Chen',
   description: '透過 OpenCV 視覺辨識與座標轉換，讓傳統依賴固定 XY 座標的自動化測試，升級為可動態辨識 UI 的智慧化操作系統。',
   alternates: {
     canonical: 'https://chullin.tw/blog/ai/ep10-opencv-robot',
@@ -72,7 +72,7 @@ export default function AiEP10Page() {
             </div>
             <h1 className="text-4xl sm:text-5xl font-black text-white leading-tight mb-4 tracking-tight">
               OpenCV XY Vision Automation<br />
-              <span className="text-cyan-400 text-2xl sm:text-3xl font-bold">智慧化視覺辨識與自動化操作系統</span>
+              <span className="text-cyan-400 text-2xl sm:text-3xl font-bold">手機螢幕按鈕辨識教學</span>
             </h1>
             <p className="text-slate-300 text-lg font-medium max-w-2xl mx-auto leading-relaxed">
               透過 OpenCV 視覺辨識與座標轉換，讓傳統依賴固定 XY 座標的自動化測試，<br />
@@ -99,7 +99,7 @@ export default function AiEP10Page() {
           </div>
           <div className="flex items-center gap-4 text-gray-500 text-sm font-medium">
             <div className="flex items-center gap-1.5"><Clock size={16} /> <span>13 min read</span></div>
-            <div className="flex items-center gap-1.5"><Eye size={16} /> <span>智慧自動化</span></div>
+            <div className="flex items-center gap-1.5"><Eye size={16} /> <span>教學示例</span></div>
           </div>
         </div>
 
@@ -113,33 +113,18 @@ export default function AiEP10Page() {
             過去，自動化點擊完全依賴「硬連結座標 (Hardcoded Coordinates)」—— 例如，命令手臂在 `X=450, Y=1200` 的像素位置進行點擊。這種作法看似直觀，卻存在極為脆弱的硬傷：一旦測試手機換了型號、螢幕解析度改變、APP UI 發生微小改版，或者是系統更新彈出了系統通知，原本的座標點擊就會直接落空。
           </p>
           <p className="text-gray-700 leading-relaxed font-medium">
-            工程師們不得不花費大量工作天重新校正數以千計的座標點。為了解決這個問題，我開發了一套基於 **OpenCV 電腦視覺辨識與空間座標映射** 的智慧導航系統。
-          </p>
-          <p className="text-gray-700 leading-relaxed font-medium">
-            我們要解決的核心問題是：<strong>如何利用相機鏡頭對手機螢幕進行即時畫面擷取，使用 OpenCV 自動找出 UI 按鈕的像素位置，並透過仿射與透視矩陣轉換，計算出機械手臂在實體物理空間的真實運動座標，實現免除手動校正的閉環自動化系統？</strong>
+            本文以假想的手機測試情境，示範如何從影像定位按鈕，並將像素位置換算成測試台座標。
           </p>
         </section>
 
         <hr className="border-gray-100 opacity-50" />
 
-        {/* 3. 真實案例或 Joseph 的經驗 */}
+        {/* 3. 教學情境 */}
         <section className="space-y-6">
-          <h2 className="text-3xl font-black text-gray-900 border-l-4 border-cyan-500 pl-4">真實案例與 Joseph 的現場經驗</h2>
+          <h2 className="text-3xl font-black text-gray-900 border-l-4 border-cyan-500 pl-4">教學情境：定位手機螢幕上的按鈕</h2>
           <p className="text-gray-700 leading-relaxed">
-            在工廠自動化測試的現場，最大的敵人往往不是代碼 Bug，而是實體環境的物理變化。
+            假設待測畫面的版面、解析度或光線會變動。先從測試影像擷取按鈕模板，檢查不同條件下的比對結果，再驗證從影像座標到測試台座標的轉換誤差。
           </p>
-          <p className="text-gray-700 leading-relaxed">
-            我曾遇過一個棘手案例：我們需要對一系列不同解析度（從 iPhone SE 到 Pro Max 尺寸）的手機進行 APP 點擊測試。由於固定座標在版面微調後會直接失效，起初團隊只能為每款手機寫一套專屬座標配置文件。更糟糕的是，因為相機架設在測試機台上方，容易受到現場日光燈反光的折射干擾，或者因為機台運轉震動導致相機镜头發生微小的角度偏斜。
-          </p>
-          <div className="bg-cyan-50 rounded-2xl p-6 border border-cyan-100 text-slate-900 space-y-3">
-            <p className="font-bold text-cyan-950">💡 現場血淚經驗：演算法只是起點，環境魯棒性才是關鍵</p>
-            <p className="text-sm leading-relaxed text-slate-700">
-              我一開始也以為這不過是跑個 cv2.matchTemplate 罷了。但到了生產線當天就遭遇滑鐵盧：工廠上空的日光燈反光，導致按鈕在相機畫面中形成一片白斑，模板比對直接失敗。
-            </p>
-            <p className="text-sm leading-relaxed text-slate-700 font-semibold">
-              後來，我對輸入的影像進行了動態直方圖等化（CLAHE）與 Canny 邊緣檢測，消除反光色差的影響；並設計了「三點動態物理校正法 (Three-point Physical Calibration)」：開局時讓機械手點擊螢幕上三個基準點，透過觸控事件取得手機內部座標，再比對相機拍到的像素座標，當場求解出 Perspective Matrix（透視變換矩陣）。這讓我們的點擊精準度達到了 ±0.5mm 以內。
-            </p>
-          </div>
         </section>
 
         <hr className="border-gray-100 opacity-50" />
@@ -196,7 +181,7 @@ export default function AiEP10Page() {
           </div>
 
           <p className="text-gray-700 leading-relaxed">
-            我們使用了三個核心影像技術來確保辨識率與穩定性：
+            示例包含三種影像處理方法，可用不同光線下的圖像比較效果。
           </p>
           <ul className="space-y-3 pl-6 text-gray-700 list-disc">
             <li><strong>直方圖均衡化 (Equalization)</strong>：特別是限制對比度自適應直方圖均衡化 (CLAHE)，能大幅減少工廠局部陰影與燈光反光的影響。</li>
@@ -209,9 +194,9 @@ export default function AiEP10Page() {
 
         {/* 5. 程式碼範例 */}
         <section className="space-y-6">
-          <h2 className="text-3xl font-black text-gray-900 border-l-4 border-cyan-500 pl-4">程式碼實戰：影像處理與實體點擊</h2>
+          <h2 className="text-3xl font-black text-gray-900 border-l-4 border-cyan-500 pl-4">程式碼示例：影像辨識與座標轉換</h2>
           <p className="text-gray-700 leading-relaxed">
-            以下是我們在專案中應用的核心代碼。第一段是傳統的 RGB 色值區間硬比對（容易因亮度稍微改變而完全抓不到點）；第二段是 OpenCV 模板比對配合矩陣映射的完整實現。
+            第一段示範 RGB 色值比對，第二段示範 OpenCV 模板比對與座標轉換。
           </p>
 
           <div className="space-y-4">
@@ -252,6 +237,7 @@ def find_button_naive(screenshot_path):
             </p>
             <pre className="bg-slate-950 text-slate-100 p-5 rounded-2xl overflow-x-auto text-xs leading-relaxed font-mono">
 {`# 🚀 現代化視覺定位與實體映射模組
+import os
 import cv2
 import numpy as np
 
@@ -265,7 +251,7 @@ class VisionLocator:
             self.M = np.eye(3, dtype=np.float32)
 
     def set_calibration(self, src_pts: np.ndarray, dst_pts: np.ndarray):
-        """傳入三個/四個基準像素坐標(src)與對應手臂坐標(dst)，動態計算轉換矩陣"""
+        """傳入至少四個基準像素坐標(src)與對應手臂坐標(dst)，動態計算轉換矩陣"""
         self.M, _ = cv2.findHomography(src_pts, dst_pts)
 
     def locate_and_convert(self, scene_img_path, template_img_path, threshold=0.85):
@@ -308,9 +294,9 @@ class VisionLocator:
 if __name__ == "__main__":
     locator = VisionLocator()
     
-    # 模擬動態校正過程：定義手機畫面上的三個角點像素坐標，以及對應實體點擊器的 XY 坐標 (mm)
-    pixel_points = np.array([[100, 100], [900, 100], [500, 1800]], dtype=np.float32)
-    physical_points = np.array([[10.0, 15.0], [90.0, 15.0], [50.0, 190.0]], dtype=np.float32)
+    # 模擬動態校正過程：定義手機畫面上的四個角點像素坐標，以及對應實體點擊器的 XY 坐標 (mm)
+    pixel_points = np.array([[100, 100], [900, 100], [900, 1800], [100, 1800]], dtype=np.float32)
+    physical_points = np.array([[10.0, 15.0], [90.0, 15.0], [90.0, 190.0], [10.0, 190.0]], dtype=np.float32)
     locator.set_calibration(pixel_points, physical_points)
     
     # 執行定位與映射
@@ -350,7 +336,7 @@ if __name__ == "__main__":
                 </tr>
                 <tr className="hover:bg-slate-50/80">
                   <td className="px-6 py-4 font-bold text-gray-900">OpenCV 傳統視覺辨識</td>
-                  <td className="px-6 py-4 text-green-700">不需大算力顯卡、位置定位精準度高 (±0.5mm)、適應 UI 位移</td>
+                  <td className="px-6 py-4 text-green-700">不需大算力顯卡、可輸出座標供後續驗證、適應 UI 位移</td>
                   <td className="px-6 py-4 text-red-700">對環境光線敏感、影像形變過大或角度偏差時可能誤判</td>
                   <td className="px-6 py-4 text-slate-700">APP 介面微調、機台存在微小震動、多解析度適配測試</td>
                 </tr>
@@ -376,7 +362,7 @@ if __name__ == "__main__":
               <div>
                 <h4 className="font-bold text-gray-900 text-lg">模板圖片與相機拍攝解析度不匹配</h4>
                 <p className="text-gray-600 text-sm mt-1 leading-relaxed">
-                  開發時，我們直接將 APP UI 設計圖上的按鈕切圖作為比對 Template。但現場相機拍到的按鈕，因為鏡頭物理對焦、距離遠近，其像素面積比原始設計圖縮小了將近 30%，導致比對相似度直接跌破 0.5。
+                  若設計圖與相機影像中的按鈕大小不同，固定尺度的模板可能無法比對。
                   <br />
                   <strong>正解：</strong> 必須在現場相機就定位後，實地擷取一張「真實拍到的」按鈕作為 Template，或在代碼中進行多尺度 (Multi-scale) 模板匹配。
                 </p>
@@ -388,7 +374,7 @@ if __name__ == "__main__":
               <div>
                 <h4 className="font-bold text-gray-900 text-lg">誤把單純的縮放比例當成座標變換</h4>
                 <p className="text-gray-600 text-sm mt-1 leading-relaxed">
-                  一開始我們圖方便，只用簡易的比例公式轉換：`手臂X = 像素X * 比例`。但實際上，由於相機架設存在微小的傾斜角（Pitch & Roll），會產生遠小近大的透視投影形變。這導致螢幕中心的點擊很準，但邊角的點擊偏移了將近 3mm，弄壞了測試探針。
+                  相機有傾斜時，單純以比例換算可能讓畫面邊緣與中心出現不同程度的誤差。
                   <br />
                   <strong>正解：</strong> 必須嚴格使用 `cv2.findHomography` 求解 3x3 透視變換矩陣，利用齊次矩陣乘法計算點擊位置。
                 </p>
@@ -407,7 +393,7 @@ if __name__ == "__main__":
               <div className="bg-cyan-100 text-cyan-700 p-1.5 rounded-lg mt-0.5"><Settings size={16} /></div>
               <div>
                 <p className="font-bold text-gray-900">加裝相機專用物理遮光罩</p>
-                <p className="text-xs text-gray-500 mt-0.5 leading-relaxed">演算法寫得再好，也比不上優質的物理光源輸入。在鏡頭外圍加裝 LED 環形光源與遮光罩，將反射干擾降低 90% 以上，是讓 OpenCV 相似度常年穩定在 0.95 以上的最省力方法。</p>
+                <p className="text-xs text-gray-500 mt-0.5 leading-relaxed">比較遮光前後的影像，檢查反光是否遮住模板需要的特徵。</p>
               </div>
             </div>
 
@@ -415,7 +401,7 @@ if __name__ == "__main__":
               <div className="bg-cyan-100 text-cyan-700 p-1.5 rounded-lg mt-0.5"><Maximize2 size={16} /></div>
               <div>
                 <p className="font-bold text-gray-900">開機自檢動態校正</p>
-                <p className="text-xs text-gray-500 mt-0.5 leading-relaxed">機台運行時間久了難免有物理位移。建議在測試流程開頭，設計一段 30 秒的自檢程序：讓手臂點擊螢幕邊角的校正圓點，自動重新計算並更新 Homography Matrix，實現零人工維護成本。</p>
+                <p className="text-xs text-gray-500 mt-0.5 leading-relaxed">若相機或測試台位置變動，可重新檢查校正點，再用其他點位驗證轉換誤差。</p>
               </div>
             </div>
           </div>
@@ -468,7 +454,7 @@ if __name__ == "__main__":
                 「固定座標」是自動化測試的初級階段，而「動態視覺導航」則是走向智慧工廠的必然選擇。
               </p>
               <p>
-                透過 OpenCV 模板匹配、CLAHE 反光消除以及 Homography 透視矩陣，我們成功為機械手臂裝上了「眼睛」，讓它能夠在 UI 變動與複雜的光影干擾中，精準無誤地完成點擊測試。這不僅消除了無謂的重複校正人力，更為接下來導入基於 AI 的異常檢測打下了穩固的底座。
+                分別驗證按鈕定位和座標轉換。前者比較不同畫面中的比對結果，後者用校正點以外的位置檢查映射誤差。
               </p>
             </div>
           </div>
@@ -487,7 +473,7 @@ if __name__ == "__main__":
           </Link>
           <div className="bg-gray-50 rounded-2xl p-6 opacity-50 text-right">
             <p className="text-xs font-bold text-gray-400 uppercase mb-1">下一篇</p>
-            <p className="font-black text-gray-400 italic">更多精彩實戰，敬請期待...</p>
+            <p className="font-black text-gray-400 italic">系列文章</p>
           </div>
         </div>
       </article>
@@ -497,7 +483,7 @@ if __name__ == "__main__":
         {JSON.stringify({
           "@context": "https://schema.org",
           "@type": "BlogPosting",
-          "headline": "OpenCV Vision Automation | 智慧化視覺辨識與自動化操作系統",
+          "headline": "OpenCV Vision Automation | 手機螢幕按鈕辨識教學",
           "description": "透過 OpenCV 視覺辨識與座標轉換，實現高彈性的自動化測試。",
           "author": {
             "@type": "Person",

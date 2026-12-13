@@ -25,7 +25,7 @@ export const metadata = {
         template: '%s | Joseph Chen'
     },
     description: 'Joseph Chen（陳憲億）是 AI 應用與自動化工程師，專注於離線 AI 部署、智慧製造、React 與 Python 系統整合。分享深度技術筆記。',
-    keywords: ['Joseph Chen', '陳憲億', 'Joseph Chen Taiwan', 'Joseph Chen Portfolio', 'AI Application Engineer', 'Automation Engineer', 'Foxconn', '鴻海', 'Python Automation', 'OpenCV', 'React', '離線 AI', '系統重構'],
+    keywords: ['Joseph Chen', '陳憲億', 'Joseph Chen Taiwan', 'Joseph Chen Portfolio', 'AI Application Engineer', 'Automation Engineer', 'Foxconn', '鴻海', 'Python Automation', 'React', '離線 AI', '系統重構'],
     authors: [{ name: 'Joseph Chen 陳憲億', url: 'https://chullin.tw' }],
     creator: 'Joseph Chen 陳憲億',
     verification: {
@@ -50,7 +50,7 @@ export const metadata = {
     twitter: {
         card: 'summary_large_image',
         title: 'Joseph Chen 陳憲億 | Software Engineer',
-        description: 'Explore the portfolio of Joseph Chen, also known as 陳憲億, a Software Engineer in AI & Robotics.',
+        description: 'Explore the portfolio of Joseph Chen, also known as 陳憲億, a Software Engineer focused on AI applications and automation.',
         images: ['/assets/profile3.webp'],
     },
     alternates: {
@@ -92,7 +92,7 @@ const jsonLd = {
                 "name": "Foxconn"
             },
             "description": "Joseph Chen（陳憲億）是 Foxconn 軟體工程師，專注於 AI、自動化、React、Python 與系統開發。",
-            "knowsAbout": ["Python", "AI", "React", "Next.js", "System Design", "Automation", "Offline AI Deployment", "OpenCV"],
+            "knowsAbout": ["Python", "AI", "React", "Next.js", "System Design", "Automation", "Offline AI Deployment"],
             "image": "https://chullin.tw/assets/profile3.webp",
             "sameAs": [
                 "https://chullin.tw/",

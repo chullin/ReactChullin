@@ -10,7 +10,6 @@ import {
   Cpu,
   Database,
   ExternalLink,
-  Eye,
   Layers,
   Mic2,
   Navigation,
@@ -32,12 +31,6 @@ const featuredProjects = [
     tags: ['TMS', 'Python', 'React', 'Automation', 'Traceability'],
     icon: <Database size={22} />,
     href: '/blog/ai/ep09-tms',
-  },
-  {
-    image: '/assets/personal_demo.webp',
-    tags: ['OpenCV', 'Python', 'Vision', 'Robotics', 'Testing'],
-    icon: <Eye size={22} />,
-    href: '/blog/ai/ep10-opencv-robot',
   },
 ];
 

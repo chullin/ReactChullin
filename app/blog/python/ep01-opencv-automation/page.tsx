@@ -14,7 +14,7 @@ import CodeBlock from '@/components/blog/CodeBlock';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'OpenCV + 機械手臂 電腦視覺自動定位系統實戰 | Joseph Chen',
+  title: 'OpenCV + 機械手臂 電腦視覺座標轉換教學 | Joseph Chen',
   description: '如何用 Python + OpenCV 讓機械手臂「看到」目標並自動移動到正確位置， 從影像辨識到 XY 軸座標轉換的完整技術拆解',
   alternates: {
     canonical: 'https://chullin.tw/blog/python/ep01-opencv-automation',
@@ -62,7 +62,7 @@ export default function PythonEP01Page() {
             </div>
             <h1 className="text-4xl sm:text-5xl font-black text-white leading-tight mb-4">
               OpenCV + 機械手臂<br />
-              <span className="text-green-300">電腦視覺自動定位系統實戰</span>
+              <span className="text-green-300">電腦視覺座標轉換教學</span>
             </h1>
             <p className="text-green-200 text-lg font-medium max-w-2xl mx-auto">
               如何用 Python + OpenCV 讓機械手臂「看到」目標並自動移動到正確位置，<br />
@@ -90,14 +90,14 @@ export default function PythonEP01Page() {
           </div>
           <div className="flex items-center gap-4 text-gray-500 text-sm font-medium">
             <div className="flex items-center gap-1.5"><Clock size={16} /> <span>10 min read</span></div>
-            <div className="flex items-center gap-1.5"><Eye size={16} /> <span>工廠實戰</span></div>
+            <div className="flex items-center gap-1.5"><Eye size={16} /> <span>教學示例</span></div>
           </div>
         </div>
 
         {/* Intro */}
         <section className="space-y-5">
           <p className="text-lg text-gray-700 leading-relaxed font-medium">
-            在鴻海深圳廠，有一個需求：讓機械手臂自動找到 iPhone 主板上的某個特定點位並精準觸碰。
+            以假想的桌面測試台為例，示範如何從攝影機影像找出平面標記，再把像素位置換算成測試台座標。
             人工操作太慢、容易出錯，而且品質不穩定。
           </p>
           <p className="text-lg text-gray-700 leading-relaxed font-medium">
@@ -221,8 +221,8 @@ while True:
           />
 
           <InfoBox type="tip">
-            <strong>實際踩坑</strong>：工廠光線複雜，直接用 Canny 很容易誤偵測。
-            建議加上 HSV 色彩過濾，先把目標的顏色範圍濾出來再做輪廓偵測，準確率從 60% 提升到 95%。
+            <strong>常見情況</strong>：工廠光線複雜，直接用 Canny 很容易誤偵測。
+            建議加上 HSV 色彩過濾，先把目標的顏色範圍濾出來再做輪廓偵測，再以不同光線下取得的影像檢查辨識效果。
           </InfoBox>
         </section>
 
@@ -363,26 +363,9 @@ def auto_targeting(camera_index=0):
 
         <hr className="border-gray-100 opacity-30"  />
 
-        {/* 實際成果 */}
+        {/* 優化與驗證建議 */}
         <section className="space-y-6">
-          <h2 className="text-3xl font-black text-gray-900">實際成果與優化</h2>
-
-          <div className="grid sm:grid-cols-3 gap-4">
-            {[
-              { metric: '精度', before: '±2mm（手動）', after: '±0.3mm（自動）', color: 'bg-green-50 border-green-100', icon: '🎯' },
-              { metric: '速度', before: '30 sec/次', after: '5 sec/次', color: 'bg-blue-50 border-blue-100', icon: '⚡' },
-              { metric: '成功率', before: '約 85%', after: '約 97%', color: 'bg-purple-50 border-purple-100', icon: '✅' },
-            ].map((item) => (
-              <div key={item.metric} className={`border rounded-2xl p-5 ${item.color}`}>
-                <div className="text-2xl mb-2">{item.icon}</div>
-                <p className="font-black text-gray-900 mb-3">{item.metric}</p>
-                <div className="space-y-1 text-sm">
-                  <p className="text-red-600">❌ 之前：{item.before}</p>
-                  <p className="text-green-600">✅ 之後：{item.after}</p>
-                </div>
-              </div>
-            ))}
-          </div>
+          <h2 className="text-3xl font-black text-gray-900">優化與驗證建議</h2>
 
           <div className="space-y-4">
             <p className="font-black text-gray-900">主要優化點：</p>

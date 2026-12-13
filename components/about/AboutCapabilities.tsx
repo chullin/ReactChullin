@@ -21,7 +21,7 @@ const capabilities = [
   },
   {
     icon: <Cpu size={24} />,
-    tags: ["Python", "OpenCV", "Robotics"],
+    tags: ["Python", "Test Scripts", "Automation"],
     color: "text-orange-700",
     bg: "bg-orange-50",
     border: "hover:border-orange-200"

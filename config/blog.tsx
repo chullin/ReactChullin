@@ -1085,7 +1085,7 @@ export const series: Series[] = [
     description: '在隔離網路環境部署本地 LLM — Ollama、Dify、Transformer TTS 完整實戰。',
     posts: [
       {
-            title: "OpenCV XY Vision Automation | 智慧化視覺辨識與自動化操作系統",
+            title: "OpenCV XY Vision Automation | 手機螢幕按鈕辨識教學",
             subtitle: "透過 OpenCV 視覺辨識與座標轉換，讓傳統依賴固定 XY 座標的自動化測試，升級為可動態辨識 UI 的智慧化操作系統。",
             date: "2026",
             author: "Joseph Chen",
@@ -1251,7 +1251,7 @@ export const series: Series[] = [
             ep: "EP.02"
       },
       {
-            title: "OpenCV + 機械手臂 電腦視覺自動定位系統實戰",
+            title: "OpenCV + 機械手臂 電腦視覺座標轉換教學",
             subtitle: "如何用 Python + OpenCV 讓機械手臂「看到」目標並自動移動到正確位置， 從影像辨識到 XY 軸座標轉換的完整技術拆解",
             date: "2026",
             author: "Joseph Chen",

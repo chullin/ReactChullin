@@ -4,7 +4,7 @@ import HomeAbout from '@/components/home/HomeAbout';
 
 export const metadata: Metadata = {
   title: 'Joseph Chen 陳憲億 | AI Application & Automation Engineer',
-  description: 'Joseph Chen（陳憲億）是專注於 AI 應用、自動化系統與智慧製造的軟體工程師，目前任職於 Foxconn，具備 Offline AI Deployment、OpenCV、Python Automation 與 Web Development 經驗。',
+  description: 'Joseph Chen（陳憲億）是專注於 AI 應用、自動化系統與智慧製造的軟體工程師，目前任職於 Foxconn，具備 Offline AI Deployment、Python Automation 與 Web Development 經驗。',
   keywords: [
     'Joseph Chen',
     '陳憲億',
@@ -16,7 +16,6 @@ export const metadata: Metadata = {
     'Offline AI',
     'Ollama',
     'Dify',
-    'OpenCV',
     'Python Automation',
     'Smart Manufacturing',
     'Software Engineer Taiwan'

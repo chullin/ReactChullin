@@ -101,7 +101,7 @@ export default function AboutEducation() {
                             {t('about.education.body')}
                         </p>
                         <div className="flex flex-wrap gap-2">
-                            {['AI Strategy', 'Robotics', 'Automation'].map(tag => (
+                            {['AI Strategy', 'Automation'].map(tag => (
                                 <span key={tag} className="text-[9px] font-black uppercase tracking-widest text-slate-400 px-3 py-1 rounded-full border border-slate-100">
                                     {tag}
                                 </span>

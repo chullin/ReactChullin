@@ -1,6 +1,6 @@
 'use client';
 
-import { ExternalLink, Eye, Database, ShieldCheck, ArrowRight } from 'lucide-react';
+import { ExternalLink, Database, ShieldCheck, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { useI18n } from '@/lib/i18n/I18nProvider';
 
@@ -15,11 +15,6 @@ const projects = [
     tags: ["FastAPI", "PostgreSQL", "React", "Python"],
     href: "/blog/ai/ep09-tms",
   },
-  {
-    icon: <Eye className="text-purple-500" />,
-    tags: ["OpenCV", "Python", "Automation", "Computer Vision"],
-    href: "/blog/ai/ep10-opencv-robot",
-  }
 ];
 
 export default function HomeProjects() {
@@ -40,7 +35,7 @@ export default function HomeProjects() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {projects.map((project, index) => {
             const translated = translatedProjects[index];
 
