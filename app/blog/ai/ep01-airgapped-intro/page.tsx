@@ -123,7 +123,7 @@ export default function AiEP01Page() {
         <section className="space-y-6">
           <h2 className="text-3xl font-black text-gray-900 border-l-4 border-purple-600 pl-4">真實案例與 Joseph 的現場經驗</h2>
           <p className="text-gray-700 leading-relaxed">
-            2025 年，我在鴻海深圳廠開始參與離線 AI 專案。當時的任務是在無聯網的自動化測試機房中部署本地 LLM 助手，用於判讀異常 Log 和提供 SOP 操作指引。
+            2025 年，我在鴻海深圳廠開始參與離線 AI 專案。平台整合至既有測試管理系統（TMS），支援英文報告生成、英文潤色、知識問答和歷史 Issue 查重。
           </p>
           <p className="text-gray-700 leading-relaxed">
             我還記得第一天踏入該網段機房時的震撼：所有的伺服器主機皆沒有插上實體網線，無線網卡在 BIOS 階段就被直接禁用，甚至所有 USB 連接埠都被貼上了帶有警示字樣的物理封條。在這樣的環境下，任何一次的軟體部署都像是戴著鐐銬跳舞。
@@ -267,7 +267,7 @@ if __name__ == "__main__":
               <CheckCircle2 size={18} /> 改良後寫法：分階段下載、本地加載模型與離線部署自動化
             </p>
             <p className="text-xs text-gray-500 leading-relaxed">
-              我們將整個部署拆分為「有網開發機」的下載腳本，與「無網生產機」的本地安裝載入腳本：
+              以下示例將部署拆成有網路環境的下載步驟和離線環境的安裝步驟，再用虛構的英文測試句子示範本地推論。
             </p>
             <pre className="bg-slate-950 text-slate-100 p-5 rounded-2xl overflow-x-auto text-xs leading-relaxed font-mono">
 {`# 🚀 步驟一：【在有網路的 Office 開發機執行】下載腳本
@@ -301,7 +301,7 @@ def init_offline_environment():
 # 本地 Modelfile 內容：
 # FROM /app/models/qwen2.5-7b-instruct.gguf
 # PARAMETER temperature 0.3
-# SYSTEM "你是一位精通半導體測試機台日誌分析的資深助理。"
+# SYSTEM "協助潤色英文測試報告，保留原文的測試條件和結果。"
 
 def run_local_inference(prompt):
     # 呼叫已經在生產網伺服器背景運行起的本地 Ollama 服務 (127.0.0.1:11434)
@@ -321,11 +321,11 @@ if __name__ == "__main__":
     # 模擬本地初始化與離線推論
     # init_offline_environment()
     
-    log_sample = "ERR 2026-05-19 22:15:50 [SYS] Serial port write timeout on controller board XY-04."
-    print("🤖 送出分析日誌請求...")
-    analysis = run_local_inference(f"請分析以下機台錯誤並給出除錯建議：\\n{log_sample}")
-    print("\\n=== 本地 AI 分析結果 ===")
-    print(analysis)`}
+    sample_report = "The device did not reconnect after restart in two of five trials."
+    print("🤖 送出英文潤色請求...")
+    polished_report = run_local_inference(f"請潤色以下英文測試描述，保留原始條件和結果：\\n{sample_report}")
+    print("\\n=== 英文潤色結果 ===")
+    print(polished_report)`}
             </pre>
           </div>
         </section>
