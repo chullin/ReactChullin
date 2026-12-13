@@ -119,25 +119,19 @@ export default function AiEP01Page() {
 
         <hr className="border-gray-100 opacity-50" />
 
-        {/* 3. 真實案例或 Joseph 的經驗 */}
+        {/* 3. 專案背景與部署限制 */}
         <section className="space-y-6">
-          <h2 className="text-3xl font-black text-gray-900 border-l-4 border-purple-600 pl-4">真實案例與 Joseph 的現場經驗</h2>
+          <h2 className="text-3xl font-black text-gray-900 border-l-4 border-purple-600 pl-4">專案背景與部署限制</h2>
           <p className="text-gray-700 leading-relaxed">
             2025 年，我在鴻海深圳廠開始參與離線 AI 專案。平台整合至既有測試管理系統（TMS），支援英文報告生成、英文潤色、知識問答和歷史 Issue 查重。
           </p>
           <p className="text-gray-700 leading-relaxed">
-            我還記得第一天踏入該網段機房時的震撼：所有的伺服器主機皆沒有插上實體網線，無線網卡在 BIOS 階段就被直接禁用，甚至所有 USB 連接埠都被貼上了帶有警示字樣的物理封條。在這樣的環境下，任何一次的軟體部署都像是戴著鐐銬跳舞。
+            受企業資安政策與網路隔離限制，內部實驗室無法直接使用外部雲端 AI 服務，因此需要在完全離線的環境建置本地 AI 應用平台。
           </p>
           <div className="bg-purple-50 rounded-2xl p-6 border border-purple-100 text-purple-950 space-y-3">
-            <p className="font-bold">💡 現場血淚經驗：部署痛點不在 AI 模型，而在運維依賴</p>
+            <p className="font-bold">離線部署的驗證項目</p>
             <p className="text-sm leading-relaxed">
-              我一開始也以為部署 AI 不過就是把 llama3 跑起來，直到我被擋在第一關：沒有外網。我沒辦法直接跑 `pip install requests`。在有網路的辦公室寫好的程式，帶進生產線時，只因為少了一個極小的 C-binding 函式庫，整套系統就直接崩潰。
-            </p>
-            <p className="text-sm leading-relaxed">
-              在這種極端的 Air-gapped 環境下，任何軟體與模型的移入都必須經過層層審批：首先在有限度聯網的「開發機」下載所有的套件 Wheels 與 Docker 映像檔，經過公司的多重毒性掃描與人工代碼稽核後，打包成大壓縮檔，再透過特許的內部網路安全通道（跳板伺服器）單向傳輸進生產內網。
-            </p>
-            <p className="text-sm leading-relaxed font-semibold">
-              這段經歷讓我深刻體會到：在工廠端部署 AI，核心阻礙往往不是演算法的精準度，而是如何確保系統在零外網依賴下，依然具備 100% 的健壯度與可運維性。
+              部署前先在外部驗證環境確認套件相依性、版本與執行環境相容性，再測試平台能否在離線環境執行。模型選型也需考量硬體資源與應用需求。
             </p>
           </div>
         </section>
@@ -148,7 +142,7 @@ export default function AiEP01Page() {
         <section className="space-y-6">
           <h2 className="text-3xl font-black text-gray-900 border-l-4 border-purple-600 pl-4">核心概念解釋：氣隙網絡 (Air-gap) 的架構</h2>
           <p className="text-gray-700 leading-relaxed">
-            要做到物理隔離，企業內部通常會將網段切分為不同的信任等級。典型的製造業工廠網段拓撲如下：
+            下圖以一般離線部署為例，說明如何準備資源、依組織規範移轉，並在隔離環境中安裝。
           </p>
 
           {/* Flowchart 區塊 - 使用 Tailwind 繪製 */}
@@ -178,10 +172,10 @@ export default function AiEP01Page() {
                 <div>
                   <span className="text-xs font-black text-purple-700 uppercase">Step 02 / 資安審查</span>
                   <h4 className="font-black text-purple-900 text-sm mt-1 mb-2">Security Gate</h4>
-                  <p className="text-xs text-purple-700 leading-relaxed">將打包的壓縮包與模型檔案送交資安團隊。執行 MD5 校驗、木馬毒性掃描與防洩密檢查，通過後傳送至特許跳板機。</p>
+                  <p className="text-xs text-purple-700 leading-relaxed">依組織規範確認資源的來源與完整性，並透過核准的方式移轉。</p>
                 </div>
                 <div className="mt-4 text-xs font-bold text-purple-700 border-t pt-2 bg-purple-100/50 -mx-5 -mb-5 p-3 rounded-b-2xl">
-                  🛡️ 雙重簽章與 MD5 驗證
+                  🛡️ 資源確認與移轉
                 </div>
               </div>
 
@@ -220,7 +214,7 @@ export default function AiEP01Page() {
         <section className="space-y-6">
           <h2 className="text-3xl font-black text-gray-900 border-l-4 border-purple-600 pl-4">程式碼實戰：從線上安裝到離線打包自動化</h2>
           <p className="text-gray-700 leading-relaxed">
-            以下我們用程式碼來展示兩者的差距。第一段是開發階段常見的「直覺寫法」，這在離線環境會直接觸發網路連線錯誤；第二段則是我們實際採用的「離線分階段自動化打包腳本」。
+            下方程式碼比較依賴外網的安裝方式與分階段準備離線資源的做法。
           </p>
 
           <div className="space-y-4">
@@ -377,14 +371,14 @@ if __name__ == "__main__":
 
         {/* 7. 常見錯誤與踩坑 */}
         <section className="space-y-6">
-          <h2 className="text-3xl font-black text-gray-900 border-l-4 border-purple-600 pl-4">常見錯誤與踩坑實錄</h2>
+          <h2 className="text-3xl font-black text-gray-900 border-l-4 border-purple-600 pl-4">離線部署的排查示例</h2>
           <div className="space-y-4">
             <div className="flex gap-4">
               <span className="text-2xl mt-1">🔴</span>
               <div>
                 <h4 className="font-bold text-gray-900 text-lg">只用 `pip download` 下載源碼卻缺少編譯工具</h4>
                 <p className="text-gray-600 text-sm mt-1 leading-relaxed">
-                  我第一次打包 Python 套件時，直接執行了下載。到現場才發現，某些套件在安裝時需要呼叫本機的 `gcc` 或 `make` 來編譯 C 語言擴充模組。但生產線伺服器是最小化安裝版（Minimal OS），根本沒有編譯環境。
+                  若安裝環境缺少編譯工具，包含原生擴充模組的套件可能無法從原始碼安裝。
                   <br />
                   <strong>正解：</strong> 必須在下載時加上 `--only-binary=:all:` 參數，強迫下載預先編譯好的二進位 Wheel 檔。
                 </p>
@@ -394,11 +388,11 @@ if __name__ == "__main__":
             <div className="flex gap-4">
               <span className="text-2xl mt-1">🔴</span>
               <div>
-                <h4 className="font-bold text-gray-900 text-lg">容器內外時區不同步導致憑證過期</h4>
+                <h4 className="font-bold text-gray-900 text-lg">容器時間或憑證設定異常</h4>
                 <p className="text-gray-600 text-sm mt-1 leading-relaxed">
-                  在隔離環境下，我們部署了 Dify 容器。結果有些 API 呼叫本地資料庫時一直報錯。最後排查才發現，宿主機時區是 UTC+8，但 Docker 容器預設採用 UTC 時區。由於時間相差 8 小時，觸發了內部安全憑證的逾期保護機制。
+                  若服務回報憑證尚未生效或已過期，可以先核對系統時間與憑證有效期。
                   <br />
-                  <strong>正解：</strong> 在 Docker Compose 的 `volumes` 中，將本機的 `/etc/localtime` 單向掛載進容器中，強制時區一致。
+                  <strong>排查方式：</strong> 將時間轉成同一時區比對，再依結果檢查系統時鐘與憑證配置。
                 </p>
               </div>
             </div>
@@ -408,7 +402,7 @@ if __name__ == "__main__":
               <div>
                 <h4 className="font-bold text-gray-900 text-lg">未作大模型檔案的雜湊值校驗 (Checksum)</h4>
                 <p className="text-gray-600 text-sm mt-1 leading-relaxed">
-                  有一次搬運一個 14B 的 GGUF 大模型（約 9GB）。傳入工廠內網後，Ollama 載入時一直拋出 `segmentation fault` 核心崩潰。查了半天程式，最後才發現是隨身碟因多次插拔損壞，導致寫入的檔案少了幾個 bytes。
+                  若模型檔移轉後無法載入，可以先檢查檔案大小與雜湊值，排除檔案不完整的情況。
                   <br />
                   <strong>正解：</strong> 在 Office 網段打包時，先計算檔案的 MD5 雜湊值（`md5sum model.gguf`）。搬運進生產伺服器後，必須重新計算比對，一致才允許運行。
                 </p>
@@ -501,10 +495,10 @@ if __name__ == "__main__":
             </div>
             <div className="space-y-4 text-gray-700 leading-relaxed font-medium">
               <p>
-                物理隔離 (Air-gapped) 並不代表與現代技術絕緣。相反地，它迫使我們回到軟體工程的底層邏輯，以更清晰、低耦合的方式進行架構設計。
+                離線 AI 部署需要事先準備模型、套件和執行環境，並驗證應用程式能在隔離網路中運作。
               </p>
               <p>
-                透過離線包預編譯、Docker 鏡像映射以及本地 Ollama 引擎，我們不僅在無網的工廠深處順利跑起了大模型，更建立了一套符合企業資安紅線的 AI 運維架構。這套經驗除了適用於製造業，對隱私要求極高的金融與醫療產業同樣有高度參考價值。
+                這個專案使用 Ollama、Dify、Docker 和 Colima 建置本地 AI 執行環境，重點包括模型選型、套件相依性與版本相容性驗證。
               </p>
             </div>
           </div>
