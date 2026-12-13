@@ -184,7 +184,7 @@ export const translations = {
       stats: [
         { label: '赴班加羅爾', value: '3 次', sub: '累計約半年' },
         { label: '部署環境', value: '100%', sub: '隔離網路安全' },
-        { label: 'AI 解決方案', value: '5+', sub: '生產系統' },
+        { label: '企業離線 AI 平台', value: '1 套', sub: '包含 4 項 AI 應用' },
         { label: '學術背景', value: 'CS', sub: '國立中正大學' },
       ],
       capabilities: {
@@ -245,7 +245,7 @@ export const translations = {
             period: '2024 - 現在',
             desc: '在工業規模場域推動 AI 應用整合與智慧製造開發。',
             achievements: [
-              '與另一位團隊成員共同規劃及建置離線 AI 平台。',
+              '與一位同事在離線實驗室共同搭建 Dify 使用環境。',
               '參與測試管理系統（TMS）的需求分析、功能規劃及部分功能開發，並與團隊合作串接 Dify API。',
               '赴班加羅爾協助為期 3 個月的技術轉移。',
             ],
@@ -315,7 +315,7 @@ export const translations = {
           kicker: 'AI 基礎設施',
           summary: '在高度資安管控的工廠環境中，規劃可審計、可維護的本地 LLM 平台，讓 AI 能在離線環境安全落地。',
           problem: '製造現場無法直接使用雲端 AI 服務，但團隊仍需要知識查詢、文件輔助與內部流程自動化能力。',
-          role: '與另一位團隊成員共同規劃及建置離線 AI 平台，使用 Ollama 與 Dify 建立本地執行環境。',
+          role: '與一位同事在離線實驗室共同搭建 Dify 使用環境。',
           outcome: '建立可在隔離網路推進的 AI 基礎環境，讓後續應用能在符合公司政策的前提下逐步擴展。',
         },
         {
@@ -515,7 +515,7 @@ export const translations = {
       stats: [
         { label: 'Bengaluru', value: '3 trips', sub: 'About six months total' },
         { label: 'Deployment', value: '100%', sub: 'Air-gap Security' },
-        { label: 'AI Solutions', value: '5+', sub: 'Production Systems' },
+        { label: 'Enterprise Offline AI Platform', value: '1', sub: 'Includes 4 AI applications' },
         { label: 'Academic', value: 'CS', sub: 'National Chung Cheng University' },
       ],
       capabilities: {
@@ -576,7 +576,7 @@ export const translations = {
             period: '2024 - Present',
             desc: 'Contributed to AI integration and smart manufacturing software development.',
             achievements: [
-              'Worked with one teammate to plan and build the offline AI platform.',
+              'Set up the Dify environment in an offline lab with one teammate.',
               'Contributed to requirements analysis, feature planning, and development of selected TMS features, and worked with the team to integrate the Dify API.',
               'Traveled to Bengaluru to support a three-month technical transfer.',
             ],
@@ -646,7 +646,7 @@ export const translations = {
           kicker: 'AI Infrastructure',
           summary: 'A maintainable and auditable local LLM platform for highly restricted factory environments, designed to make AI usable without internet access.',
           problem: 'Manufacturing sites cannot directly use cloud AI services, but teams still need knowledge search, document assistance, and internal workflow automation.',
-          role: 'Worked with one teammate to plan and build the offline AI platform, using Ollama and Dify to set up the local environment.',
+          role: 'Set up the Dify environment in an offline lab with one teammate.',
           outcome: 'Established an AI foundation that can move forward inside isolated networks and expand under company policy.',
         },
         {
