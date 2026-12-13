@@ -123,7 +123,7 @@ export default function AiEP01Page() {
         <section className="space-y-6">
           <h2 className="text-3xl font-black text-gray-900 border-l-4 border-purple-600 pl-4">真實案例與 Joseph 的現場經驗</h2>
           <p className="text-gray-700 leading-relaxed">
-            2024 年，我加入鴻海深圳廠，接下了一個核心任務：在無聯網的自動化測試機房中部署一套能夠自主判讀異常 Log、提供 SOP 操作指引的本地 LLM 助手。
+            2025 年，我在鴻海深圳廠開始參與離線 AI 專案。當時的任務是在無聯網的自動化測試機房中部署本地 LLM 助手，用於判讀異常 Log 和提供 SOP 操作指引。
           </p>
           <p className="text-gray-700 leading-relaxed">
             我還記得第一天踏入該網段機房時的震撼：所有的伺服器主機皆沒有插上實體網線，無線網卡在 BIOS 階段就被直接禁用，甚至所有 USB 連接埠都被貼上了帶有警示字樣的物理封條。在這樣的環境下，任何一次的軟體部署都像是戴著鐐銬跳舞。
