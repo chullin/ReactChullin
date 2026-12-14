@@ -5,7 +5,7 @@ import { useI18n } from '@/lib/i18n/I18nProvider';
 
 export default function AboutStats() {
   const { tArray } = useI18n();
-  const stats = tArray<{ label: string; value: string; sub: string }>('about.stats');
+  const stats = tArray<{ label: string; value: string; sub?: string }>('about.stats');
 
   return (
     <section className="px-6 relative z-10">
@@ -26,9 +26,11 @@ export default function AboutStats() {
             <h3 className="text-2xl md:text-3xl font-black text-slate-900 mb-1 group-hover:text-orange-700 transition-colors">
               {stat.value}
             </h3>
-            <p className="text-[11px] md:text-xs text-slate-400 font-bold leading-snug">
-              {stat.sub}
-            </p>
+            {stat.sub ? (
+              <p className="text-[11px] md:text-xs text-slate-400 font-bold leading-snug">
+                {stat.sub}
+              </p>
+            ) : null}
           </motion.div>
         ))}
       </div>

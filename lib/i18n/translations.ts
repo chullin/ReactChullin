@@ -183,7 +183,7 @@ export const translations = {
       },
       stats: [
         { label: '赴班加羅爾', value: '3 次', sub: '累計約半年' },
-        { label: '部署環境', value: '100%', sub: '隔離網路安全' },
+        { label: '部署環境', value: '完全離線' },
         { label: '企業離線 AI 平台', value: '1 套', sub: '包含 4 項 AI 應用' },
         { label: '學術背景', value: 'CS', sub: '國立中正大學' },
       ],
@@ -514,7 +514,7 @@ export const translations = {
       },
       stats: [
         { label: 'Bengaluru', value: '3 trips', sub: 'About six months total' },
-        { label: 'Deployment', value: '100%', sub: 'Air-gap Security' },
+        { label: 'Deployment Environment', value: 'Fully Offline' },
         { label: 'Enterprise Offline AI Platform', value: '1', sub: 'Includes 4 AI applications' },
         { label: 'Academic', value: 'CS', sub: 'National Chung Cheng University' },
       ],
