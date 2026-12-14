@@ -316,7 +316,7 @@ export const translations = {
           summary: '在高度資安管控的工廠環境中，規劃可審計、可維護的本地 LLM 平台，讓 AI 能在離線環境安全落地。',
           problem: '製造現場無法直接使用雲端 AI 服務，但團隊仍需要知識查詢、文件輔助與內部流程自動化能力。',
           role: '與一位同事在離線實驗室共同搭建 Dify 使用環境。',
-          outcome: '歷史 Issue 查重已整合至 TMS，曾開放工程師使用並持續優化。正式上線前，依資安要求暫停開放，目前正在重新審核網路環境。',
+          outcome: '平台的四項 AI 應用已整合至 TMS，先前曾開放工程師使用，並依回饋持續優化。四項應用均尚未正式上線，目前依資安要求暫停開放，等待網路環境重新審核。',
         },
         {
           title: '測試管理系統',
@@ -647,7 +647,7 @@ export const translations = {
           summary: 'A maintainable and auditable local LLM platform for highly restricted factory environments, designed to make AI usable without internet access.',
           problem: 'Manufacturing sites cannot directly use cloud AI services, but teams still need knowledge search, document assistance, and internal workflow automation.',
           role: 'Set up the Dify environment in an offline lab with one teammate.',
-          outcome: 'Historical issue duplicate detection was integrated into TMS, made available to engineers, and refined over time. Access is currently paused ahead of a formal launch while the network environment undergoes another security review.',
+          outcome: 'All four AI applications were integrated into TMS, made available to engineers, and refined based on feedback. All four are still pre-launch, with access paused while the network environment undergoes another security review.',
         },
         {
           title: 'Test Management System',
