@@ -262,6 +262,17 @@ export const translations = {
               '與跨職能團隊合作，整合 EDID 測試項目並更新測試程序。',
             ],
           },
+          {
+            company: '國立中正大學',
+            role: '研究助理',
+            period: '2021/11–2022/12',
+            desc: '研究文字轉語音（TTS）模型，並參與語音系統開發。',
+            achievements: [
+              '比較 Transformer 與傳統 TTS 模型的架構差異。',
+              '使用 Python 與 C 參與特定說話者語音合成系統的建置與實作。',
+              '參與 Voice Switch 系統開發與功能維護。',
+            ],
+          },
         ],
       },
       education: {
@@ -591,6 +602,17 @@ export const translations = {
               'Implemented UART and I2C communication in Python to exchange data between the test software and hardware.',
               'Maintained existing test software, troubleshot issues, added features, and improved test workflows.',
               'Worked with cross-functional teams to integrate EDID test cases and update test procedures.',
+            ],
+          },
+          {
+            company: 'National Chung Cheng University',
+            role: 'Research Assistant',
+            period: 'Nov 2021 – Dec 2022',
+            desc: 'Researched text-to-speech (TTS) models and contributed to speech system development.',
+            achievements: [
+              'Compared the architectures of Transformer-based and traditional TTS models.',
+              'Helped build and implement a text-to-speech system for a specific speaker using Python and C.',
+              'Contributed to development and maintenance of the Voice Switch system.',
             ],
           },
         ],

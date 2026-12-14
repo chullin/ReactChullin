@@ -4,15 +4,6 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Building2, MapPinned } from 'lucide-react';
 import { useI18n } from '@/lib/i18n/I18nProvider';
 
-const experiences = [
-  {
-    featured: true
-  },
-  {
-    featured: false
-  }
-];
-
 export default function AboutTimeline() {
   const { t, tArray } = useI18n();
   const experienceCopy = tArray<{
@@ -39,8 +30,8 @@ export default function AboutTimeline() {
         <div className="relative space-y-5">
           <div className="absolute left-5 top-5 bottom-5 hidden w-px bg-slate-200 md:block" />
 
-          {experiences.map((exp, i) => {
-            const copy = experienceCopy[i];
+          {experienceCopy.map((copy, i) => {
+            const featured = i === 0;
 
             return (
             <motion.article
@@ -50,13 +41,13 @@ export default function AboutTimeline() {
               viewport={{ once: true }}
               transition={{ delay: i * 0.1 }}
               className={`relative rounded-2xl border bg-white/70 p-6 shadow-sm backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-lg md:ml-14 ${
-                exp.featured ? 'border-orange-100' : 'border-white/70'
+                featured ? 'border-orange-100' : 'border-white/70'
               }`}
             >
               <div className={`absolute -left-[45px] top-7 hidden h-10 w-10 items-center justify-center rounded-xl border-4 border-[#F8FAFC] md:flex ${
-                exp.featured ? 'bg-orange-600 text-white shadow-[0_0_18px_rgba(194,65,12,0.28)]' : 'bg-slate-200 text-slate-500'
+                featured ? 'bg-orange-600 text-white shadow-[0_0_18px_rgba(194,65,12,0.28)]' : 'bg-slate-200 text-slate-500'
               }`}>
-                {exp.featured ? <MapPinned size={18} /> : <Building2 size={18} />}
+                {featured ? <MapPinned size={18} /> : <Building2 size={18} />}
               </div>
 
               <div className="grid grid-cols-1 gap-6 lg:grid-cols-[0.9fr_1.1fr]">
