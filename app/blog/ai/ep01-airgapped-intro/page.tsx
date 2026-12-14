@@ -123,7 +123,10 @@ export default function AiEP01Page() {
         <section className="space-y-6">
           <h2 className="text-3xl font-black text-gray-900 border-l-4 border-purple-600 pl-4">專案背景與部署限制</h2>
           <p className="text-gray-700 leading-relaxed">
-            2025 年，我在鴻海深圳廠參與企業離線 AI 專案，與一位同事在離線實驗室共同搭建 Dify 使用環境。平台整合至既有測試管理系統（TMS），支援英文報告生成、英文潤色、知識問答和歷史 Issue 查重。
+            2025 年，我在鴻海深圳廠參與企業離線 AI 專案，與一位同事在離線實驗室共同搭建 Dify 使用環境。平台整合至既有測試管理系統（TMS），涵蓋英文報告生成、英文潤色、知識問答和歷史 Issue 查重。
+          </p>
+          <p className="text-gray-700 leading-relaxed">
+            歷史 Issue 查重已整合至 TMS，曾開放工程師使用並持續優化。正式上線前，依資安要求暫停開放，目前正在重新審核網路環境。
           </p>
           <p className="text-gray-700 leading-relaxed">
             受企業資安政策與網路隔離限制，內部實驗室無法直接使用外部雲端 AI 服務，因此需要在完全離線的環境建置本地 AI 應用平台。
