@@ -73,7 +73,7 @@ export default function ProjectsClient() {
     role: string;
     outcome: string;
   }>('projects.featuredItems');
-  const caseCopy = tArray<{ title: string; role: string; outcome: string }>('projects.caseItems');
+  const caseCopy = tArray<{ title: string; role: string; outcome: string; metrics?: string[] }>('projects.caseItems');
   const archiveCopy = tArray<{
     title: string;
     category: string;
@@ -83,6 +83,7 @@ export default function ProjectsClient() {
     problem: t('projects.labels.problem'),
     role: t('projects.labels.role'),
     outcome: t('projects.labels.outcome'),
+    metrics: t('projects.labels.metrics'),
   };
 
   return (
@@ -248,6 +249,16 @@ export default function ProjectsClient() {
                       <dt className="font-bold text-slate-900">{labels.outcome}</dt>
                       <dd>{item.outcome}</dd>
                     </div>
+                    {item.metrics ? (
+                      <div>
+                        <dt className="font-bold text-slate-900">{labels.metrics}</dt>
+                        <dd>
+                          <ul className="list-disc space-y-1 pl-5">
+                            {item.metrics.map((metric) => <li key={metric}>{metric}</li>)}
+                          </ul>
+                        </dd>
+                      </div>
+                    ) : null}
                   </dl>
                 </article>
               ))}

@@ -318,7 +318,7 @@ export const translations = {
       featuredTitle: '符合目前職涯焦點的案例',
       featuredBody: '代表作品涵蓋離線 AI 平台、測試管理系統、AI 原型與工程工具。',
       caseDetailsTitle: '應用與工程案例',
-      labels: { problem: '問題', role: '角色', outcome: '成果', read: '閱讀相關筆記' },
+      labels: { problem: '問題', role: '角色', outcome: '成果', metrics: '成果數據', read: '閱讀相關筆記' },
       archiveEyebrow: '研究與嵌入式作品',
       archiveTitle: '奠定基礎的早期專案',
       archiveBody: '這些專案補上我的研究、嵌入式系統、硬體整合與訊號處理背景，讓整體技術輪廓更完整。',
@@ -329,7 +329,7 @@ export const translations = {
           summary: '在高度資安管控的工廠環境中，規劃可審計、可維護的本地 LLM 平台，讓 AI 能在離線環境安全落地。',
           problem: '製造現場無法直接使用雲端 AI 服務，但團隊仍需要知識查詢、文件輔助與內部流程自動化能力。',
           role: '與一位同事在離線實驗室共同搭建 Dify 使用環境。',
-          outcome: '平台的四項 AI 應用已整合至 TMS，先前曾開放工程師使用，並依回饋持續優化。四項應用均尚未正式上線，目前依資安要求暫停開放，等待網路環境重新審核。',
+          outcome: '平台以約 70 人的測試團隊為服務對象，先前開放 18 人試用及進行壓力測試。四項 AI 應用均已整合至 TMS，尚未正式上線，目前依資安要求暫停開放，等待網路環境重新審核。',
         },
         {
           title: '測試管理系統',
@@ -345,11 +345,17 @@ export const translations = {
           title: '雙階段英文報告生成',
           role: '重新設計 Dify 工作流，將內容理解和英文報告生成拆成兩個階段，結合團隊建置的術語知識庫，並與團隊合作將結構化輸出接回 TMS。',
           outcome: '工程師曾透過 TMS 生成報告，再人工檢查、編輯或潤色。功能尚未正式上線，目前因網路環境資安複審而暫停開放。',
+          metrics: ['單份英文報告的平均撰寫時間由 12.5 分鐘縮短至 5 分鐘內（含人工檢查與修改），約減少 60%。'],
         },
         {
           title: '歷史 Issue 語意查重',
           role: '參與語意檢索流程驗證、評估方式討論與結果分析，檢視問題描述和操作步驟如何影響查重結果。',
           outcome: '系統檢索相似的歷史 Issue，供工程師確認是否重複。功能尚未正式上線，目前因網路環境資安複審而暫停開放。',
+          metrics: [
+            '依工程師使用回饋，查重時間由 3–5 分鐘縮短至 1 分鐘內。',
+            '依客戶回饋資料，Issue 重複回報率由約 14% 降至 11%。',
+            '以 3,000 筆具人工重複標記的歷史 Issue 評估，初版 Top-30 命中率為 53%。',
+          ],
         },
         {
           title: 'WaGenT／MCP 原型',
@@ -360,6 +366,7 @@ export const translations = {
           title: '工程工具與防呆機制',
           role: '開發部分行動裝置測試自動化腳本，參與互動式 CLI、檔案批次處理與 CSV 整理工具的規劃，以及欄位檢查和規則式任務分派的改善。',
           outcome: '減少重複的裝置操作與人工整理，並整理內部工具的使用文件供團隊參考。',
+          metrics: ['團隊導入防呆機制後，該機制針對的資料提交錯誤在半年觀察期間內未再發生。'],
         },
       ],
       archiveItems: [
@@ -684,7 +691,7 @@ export const translations = {
       featuredTitle: 'Case studies with current career focus',
       featuredBody: 'Selected work in offline AI, test management, AI prototyping, and engineering tools.',
       caseDetailsTitle: 'Applications and Engineering Case Studies',
-      labels: { problem: 'Problem', role: 'Role', outcome: 'Outcome', read: 'Read related note' },
+      labels: { problem: 'Problem', role: 'Role', outcome: 'Outcome', metrics: 'Measured Results', read: 'Read related note' },
       archiveEyebrow: 'Research & Embedded Archive',
       archiveTitle: 'Earlier projects that shaped the foundation',
       archiveBody: 'These projects add the research, embedded systems, hardware integration, and signal processing background behind my current technical profile.',
@@ -695,7 +702,7 @@ export const translations = {
           summary: 'A maintainable and auditable local LLM platform for highly restricted factory environments, designed to make AI usable without internet access.',
           problem: 'Manufacturing sites cannot directly use cloud AI services, but teams still need knowledge search, document assistance, and internal workflow automation.',
           role: 'Set up the Dify environment in an offline lab with one teammate.',
-          outcome: 'All four AI applications were integrated into TMS, made available to engineers, and refined based on feedback. All four are still pre-launch, with access paused while the network environment undergoes another security review.',
+          outcome: 'The platform was designed for a test team of about 70 people. It was made available to 18 users for trials and stress testing. All four AI applications were integrated into TMS and remain pre-launch, with access paused during another network security review.',
         },
         {
           title: 'Test Management System',
@@ -711,11 +718,17 @@ export const translations = {
           title: 'Two-Stage English Report Generation',
           role: 'Redesigned the Dify workflow to separate input interpretation from English report generation, incorporated the team’s terminology knowledge base, and worked with the team to return structured output to TMS.',
           outcome: 'Engineers previously used TMS to generate drafts for manual review, editing, and polishing. The feature has yet to launch formally, and access is paused during a network security review.',
+          metrics: ['Average time per English report fell from 12.5 minutes to under 5 minutes, including manual review and edits, a reduction of about 60%.'],
         },
         {
           title: 'Semantic Search for Duplicate Issues',
           role: 'Helped validate semantic retrieval, discuss evaluation methods, and analyze how issue descriptions and reproduction steps affected search results.',
           outcome: 'The system retrieves similar historical issues for engineers to verify. The feature has yet to launch formally, and access is paused during a network security review.',
+          metrics: [
+            'Engineers reported that duplicate checks went from 3–5 minutes to under 1 minute.',
+            'Customer feedback data showed that the duplicate report rate fell from about 14% to 11%.',
+            'The initial version achieved a 53% top-30 hit rate on 3,000 historical issues with manually labeled duplicates.',
+          ],
         },
         {
           title: 'WaGenT / MCP Prototype',
@@ -726,6 +739,7 @@ export const translations = {
           title: 'Engineering Tools and Input Validation',
           role: 'Developed selected mobile test automation scripts and helped plan interactive CLI tools, batch file processing, and CSV reporting. Contributed to field validation and rule-based task routing.',
           outcome: 'Reduced repetitive device operations and manual data preparation, and documented internal tools for the team.',
+          metrics: ['The targeted data submission errors did not recur during the six-month observation period after the team introduced the validation checks.'],
         },
       ],
       archiveItems: [
