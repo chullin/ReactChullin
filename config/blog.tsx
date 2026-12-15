@@ -1168,7 +1168,7 @@ export const series: Series[] = [
       {
             title: "什麼是 Air-gapped AI？ 從工廠內網 LLM 說起",
             subtitle: "為什麼有些企業的 AI 不能連網？什麼是隔離網路？ 從我在鴻海深圳廠的實際部署經驗說起",
-            date: "2026",
+            date: "專案始於 2025 年",
             author: "Joseph Chen",
             href: "/blog/ai/ep01-airgapped-intro",
             isExternal: false,

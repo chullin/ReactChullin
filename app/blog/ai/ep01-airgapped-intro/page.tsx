@@ -90,7 +90,7 @@ export default function AiEP01Page() {
               <p className="font-black text-gray-900">Joseph Chen</p>
               <div className="flex items-center gap-1.5 text-gray-400 text-sm">
                 <Calendar size={13} />
-                <span>2025</span>
+                <span>專案始於 2025 年</span>
               </div>
             </div>
           </div>
@@ -543,7 +543,6 @@ if __name__ == "__main__":
             "@type": "Person",
             "name": "陳憲億 Joseph Chen"
           },
-          "datePublished": "2024-03-20",
           "image": "https://chullin.tw/assets/profile3.webp",
           "publisher": {
             "@type": "Organization",
