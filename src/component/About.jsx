@@ -23,7 +23,7 @@ export default function About() {
               >
                 <strong>學歷背景</strong>
                 <br />
-                畢業於國立中正大學資訊工程所晶片系統組
+                國立中正大學資訊工程碩士
                 <br />
                 碩士論文研究方向：
                 <br />
