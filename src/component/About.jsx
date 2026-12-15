@@ -25,13 +25,7 @@ export default function About() {
                 <br />
                 國立中正大學資訊工程碩士
                 <br />
-                碩士論文研究方向：
-                <br />
-                - Transformer-based TTS，探討基於 Transformer 的文字轉語音方法
-                <br />
-                - 以 C 語言實作
-                <br />
-                - 具備 Transformer 神經網路微調與嵌入式系統開發經驗
+                研究 Transformer-based TTS，並以 C 語言進行嵌入式實作。
                 <br />
                 <br />
                 <strong>工作經歷</strong>
