@@ -361,7 +361,7 @@ if __name__ == "__main__":
                 </tr>
                 <tr className="hover:bg-slate-50/80">
                   <td className="px-6 py-4 font-bold text-gray-900">物理隔離 (Air-gapped) 本地部署</td>
-                  <td className="px-6 py-4 text-green-700">100% 防止資料外洩、極高資安合規、免授權費</td>
+                  <td className="px-6 py-4 text-green-700">模型與資料在隔離環境內處理，推論無需呼叫外部雲端 API</td>
                   <td className="px-6 py-4 text-red-700">初次部署門檻極高、無法自動更新、資源受限</td>
                   <td className="px-6 py-4 text-slate-700">智慧工廠生產線、核心金融系統、國家防務</td>
                 </tr>
