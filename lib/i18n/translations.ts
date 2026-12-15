@@ -341,7 +341,7 @@ export const translations = {
       archiveItems: [
         { title: '多介面自動化測試與控制系統', category: '自動化', description: '使用 Python / Tkinter 與 Raspberry Pi 控制板建立多介面自動化測試系統，涵蓋網路、音訊、視訊、供電與裝置狀態檢測。' },
         { title: 'Transformer-based TTS 與嵌入式實作', category: '研究', description: '研究 Transformer 架構於文字轉語音的應用，並將模型參數移植到自行開發的 C 語言嵌入式版本。' },
-        { title: 'AI 語音轉換輔助系統', category: '輔助 AI', description: '參與溝通輔具計畫，透過語音轉換與訊號處理協助構音異常患者提升語音清晰度。' },
+        { title: 'Voice Switch', category: '輔助 AI', description: '擔任中正大學研究助理期間，參與語音轉換輔助系統的開發與功能維護。' },
         { title: '階層式 KWS 聲控開關', category: '邊緣 AI', description: '結合 VAD 與 KWS 的低功耗聲控裝置，在 Apollo 3 Blue 上實作漸進式喚醒機制。' },
         { title: 'LoRa 長者輔助裝置', category: 'IoT', description: '以 LoRa 與 GPS 建立失智老人輔助裝置，聚焦長距離通訊、定位與低功耗追蹤。' },
       ],
@@ -683,8 +683,8 @@ export const translations = {
       archiveItems: [
         { title: 'Automated Multi-Interface Test and Control System', category: 'Automation', description: 'A Python / Tkinter and Raspberry Pi based test system covering network, audio, video, power, and device state checks.' },
         { title: 'Transformer-based TTS and Embedded Implementation', category: 'Research', description: 'Research on Transformer-based text-to-speech and a custom C implementation for embedded deployment.' },
-        { title: 'AI Voice Conversion Assistive System', category: 'Assistive AI', description: 'A communication-assistive project using voice conversion and signal processing to improve speech clarity.' },
-        { title: 'Voice Switch Based on Hierarchical KWS', category: 'Edge AI', description: 'A low-power voice control device combining VAD and KWS with staged wake-up on Apollo 3 Blue.' },
+        { title: 'Voice Switch', category: 'Assistive AI', description: 'Contributed to the development and maintenance of a voice conversion system as a research assistant at National Chung Cheng University.' },
+        { title: 'Hierarchical KWS Voice-Controlled Switch', category: 'Edge AI', description: 'A low-power voice control device combining VAD and KWS with staged wake-up on Apollo 3 Blue.' },
         { title: 'LoRa-based Elderly Assistance Device', category: 'IoT', description: 'A LoRa and GPS based assistive device focused on long-range communication, positioning, and low-power tracking.' },
       ],
       ctaTitle: 'Have an AI or automation problem that needs to work in the real world?',
