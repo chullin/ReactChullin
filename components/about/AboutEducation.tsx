@@ -28,6 +28,7 @@ export default function AboutEducation() {
     degree: string;
     school: string;
     period: string;
+    gpa?: string;
     work: string;
   }>('about.education.items');
 
@@ -63,7 +64,10 @@ export default function AboutEducation() {
                   <div className="flex flex-col gap-2">
                     <span className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">{copy.period}</span>
                     <h3 className="text-2xl font-black text-slate-900 group-hover:text-orange-700 transition-colors">{copy.degree}</h3>
-                    <p className="text-slate-500 font-bold text-sm mb-4">{copy.school}</p>
+                    <div className="mb-4 text-sm text-slate-500">
+                      <p className="font-bold">{copy.school}</p>
+                      {copy.gpa ? <p className="mt-1">GPA {copy.gpa}</p> : null}
+                    </div>
                     <Link
                       isExternal
                       href={edu.link}
