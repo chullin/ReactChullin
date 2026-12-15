@@ -83,7 +83,7 @@ const jsonLd = {
             "@type": "Person",
             "@id": "https://chullin.tw/#person",
             "name": "Joseph Chen",
-            "alternateName": ["陳憲億", "Joseph Chen 陳憲億", "陳憲億 Joseph Chen", "Sian-Yi Chen"],
+            "alternateName": ["陳憲億", "Joseph Chen 陳憲億", "陳憲億 Joseph Chen"],
             "url": "https://chullin.tw/",
             "mainEntityOfPage": "https://chullin.tw/",
             "jobTitle": "Software Engineer",

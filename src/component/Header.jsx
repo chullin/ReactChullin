@@ -11,7 +11,7 @@ export default function Header() {
                 Software · Engineer
               </span>
               <div className="fs-3 fw-light text-muted">
-                陳憲億 (Sian-Yi Chen)
+                Joseph Chen（陳憲億）
               </div>
               <h1 className="display-3 fw-bolder mb-5">
                 <span className="text-gradient d-inline">

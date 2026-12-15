@@ -19,8 +19,9 @@ export default function HomeHero() {
             </div>
           </div>
           
-          <h1 className="text-5xl lg:text-7xl font-black mb-4 leading-[1.1] tracking-tight">
-            {t('homeHero.headlineName')} <span className="text-gradient">{t('homeHero.headlineAlias')}</span>
+          <h1 className="mb-4 text-[clamp(2rem,10vw,3rem)] leading-[1.1] font-black tracking-tight lg:text-7xl">
+            <span className="block whitespace-nowrap">{t('homeHero.headlineName')}</span>
+            <span className="text-gradient block whitespace-nowrap">{t('homeHero.headlineAlias')}</span>
           </h1>
           
           <p className="text-lg lg:text-xl text-gray-600 mb-10 font-medium leading-relaxed max-w-2xl mx-auto lg:mx-0">
