@@ -73,6 +73,7 @@ export default function ProjectsClient() {
     role: string;
     outcome: string;
   }>('projects.featuredItems');
+  const caseCopy = tArray<{ title: string; role: string; outcome: string }>('projects.caseItems');
   const archiveCopy = tArray<{
     title: string;
     category: string;
@@ -230,6 +231,27 @@ export default function ProjectsClient() {
               </motion.article>
               );
             })}
+          </div>
+
+          <div className="space-y-6 pt-4">
+            <h2 className="text-2xl font-black tracking-tight text-slate-950">{t('projects.caseDetailsTitle')}</h2>
+            <div className="grid gap-4 md:grid-cols-2">
+              {caseCopy.map((item) => (
+                <article key={item.title} className="rounded-2xl border border-slate-200 bg-white p-6">
+                  <h3 className="text-xl font-bold text-slate-950">{item.title}</h3>
+                  <dl className="mt-4 space-y-3 text-sm leading-relaxed text-slate-600">
+                    <div>
+                      <dt className="font-bold text-slate-900">{labels.role}</dt>
+                      <dd>{item.role}</dd>
+                    </div>
+                    <div>
+                      <dt className="font-bold text-slate-900">{labels.outcome}</dt>
+                      <dd>{item.outcome}</dd>
+                    </div>
+                  </dl>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </section>

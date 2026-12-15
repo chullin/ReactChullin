@@ -316,7 +316,8 @@ export const translations = {
       ],
       featuredEyebrow: '代表作品',
       featuredTitle: '符合目前職涯焦點的案例',
-      featuredBody: '代表作品涵蓋離線 AI 基礎設施與製造現場的測試管理系統。',
+      featuredBody: '代表作品涵蓋離線 AI 平台、測試管理系統、AI 原型與工程工具。',
+      caseDetailsTitle: '應用與工程案例',
       labels: { problem: '問題', role: '角色', outcome: '成果', read: '閱讀相關筆記' },
       archiveEyebrow: '研究與嵌入式作品',
       archiveTitle: '奠定基礎的早期專案',
@@ -337,6 +338,28 @@ export const translations = {
           problem: '測試資料分散、人工溝通成本高，跨站點協作時容易產生資訊落差與維護負擔。',
           role: '參與需求分析、功能規劃及部分功能開發，並與團隊合作串接 Dify API。',
           outcome: '提升測試資料管理效率，讓團隊能更快掌握異常、進度與系統狀態。',
+        },
+      ],
+      caseItems: [
+        {
+          title: '雙階段英文報告生成',
+          role: '重新設計 Dify 工作流，將內容理解和英文報告生成拆成兩個階段，結合團隊建置的術語知識庫，並與團隊合作將結構化輸出接回 TMS。',
+          outcome: '工程師曾透過 TMS 生成報告，再人工檢查、編輯或潤色。功能尚未正式上線，目前因網路環境資安複審而暫停開放。',
+        },
+        {
+          title: '歷史 Issue 語意查重',
+          role: '參與語意檢索流程驗證、評估方式討論與結果分析，檢視問題描述和操作步驟如何影響查重結果。',
+          outcome: '系統檢索相似的歷史 Issue，供工程師確認是否重複。功能尚未正式上線，目前因網路環境資安複審而暫停開放。',
+        },
+        {
+          title: 'WaGenT／MCP 原型',
+          role: '協助規劃部門工作助理的驗證範圍，建立 Electron 聊天介面原型，測試本地模型呼叫 MCP 工具的流程與 Excel MCP 的使用情境。',
+          outcome: '完成可操作的聊天介面與基本工具呼叫驗證，目前仍在原型階段。',
+        },
+        {
+          title: '工程工具與防呆機制',
+          role: '開發部分行動裝置測試自動化腳本，參與互動式 CLI、檔案批次處理與 CSV 整理工具的規劃，以及欄位檢查和規則式任務分派的改善。',
+          outcome: '減少重複的裝置操作與人工整理，並整理內部工具的使用文件供團隊參考。',
         },
       ],
       archiveItems: [
@@ -659,7 +682,8 @@ export const translations = {
       ],
       featuredEyebrow: 'Featured Work',
       featuredTitle: 'Case studies with current career focus',
-      featuredBody: 'Selected work in offline AI infrastructure and manufacturing test management.',
+      featuredBody: 'Selected work in offline AI, test management, AI prototyping, and engineering tools.',
+      caseDetailsTitle: 'Applications and Engineering Case Studies',
       labels: { problem: 'Problem', role: 'Role', outcome: 'Outcome', read: 'Read related note' },
       archiveEyebrow: 'Research & Embedded Archive',
       archiveTitle: 'Earlier projects that shaped the foundation',
@@ -680,6 +704,28 @@ export const translations = {
           problem: 'Testing data was scattered, manual communication was expensive, and cross-site collaboration created information gaps and maintenance overhead.',
           role: 'Contributed to requirements analysis, feature planning, and development of selected features. Worked with the team to integrate the Dify API.',
           outcome: 'Improved test data management so teams can understand issues, progress, and system status faster.',
+        },
+      ],
+      caseItems: [
+        {
+          title: 'Two-Stage English Report Generation',
+          role: 'Redesigned the Dify workflow to separate input interpretation from English report generation, incorporated the team’s terminology knowledge base, and worked with the team to return structured output to TMS.',
+          outcome: 'Engineers previously used TMS to generate drafts for manual review, editing, and polishing. The feature has yet to launch formally, and access is paused during a network security review.',
+        },
+        {
+          title: 'Semantic Search for Duplicate Issues',
+          role: 'Helped validate semantic retrieval, discuss evaluation methods, and analyze how issue descriptions and reproduction steps affected search results.',
+          outcome: 'The system retrieves similar historical issues for engineers to verify. The feature has yet to launch formally, and access is paused during a network security review.',
+        },
+        {
+          title: 'WaGenT / MCP Prototype',
+          role: 'Helped define the scope for an internal work assistant, built an Electron chat prototype, and tested local model tool calls and Excel MCP use cases.',
+          outcome: 'Built a working chat interface and validated basic tool calling. The project remains a prototype.',
+        },
+        {
+          title: 'Engineering Tools and Input Validation',
+          role: 'Developed selected mobile test automation scripts and helped plan interactive CLI tools, batch file processing, and CSV reporting. Contributed to field validation and rule-based task routing.',
+          outcome: 'Reduced repetitive device operations and manual data preparation, and documented internal tools for the team.',
         },
       ],
       archiveItems: [
