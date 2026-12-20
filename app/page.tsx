@@ -3,8 +3,8 @@ import HomeHero from '@/components/home/HomeHero';
 import HomeAbout from '@/components/home/HomeAbout';
 
 export const metadata: Metadata = {
-  title: 'Joseph Chen 陳憲億 | AI Application & Automation Engineer',
-  description: 'Joseph Chen（陳憲億）是專注於 AI 應用、自動化系統與智慧製造的軟體工程師，目前任職於 Foxconn，具備 Offline AI Deployment、Python Automation 與 Web Development 經驗。',
+  title: 'Joseph Chen 陳憲億 | Software Engineer',
+  description: 'Joseph Chen（陳憲億）是鴻海軟體工程師，具備 3 年以上軟體開發、系統整合與流程自動化經驗，專注企業離線 AI、工作流設計與工程工具。',
   keywords: [
     'Joseph Chen',
     '陳憲億',
@@ -25,8 +25,8 @@ export const metadata: Metadata = {
     canonical: 'https://chullin.tw',
   },
   openGraph: {
-    title: 'Joseph Chen 陳憲億 | AI Application & Automation Engineer',
-    description: 'Joseph Chen（陳憲億）是專注於 AI 應用、自動化系統與智慧製造的軟體工程師，具備 Offline AI Deployment 與 Smart Manufacturing 實戰經驗。',
+    title: 'Joseph Chen 陳憲億 | Software Engineer',
+    description: 'Joseph Chen（陳憲億）是鴻海軟體工程師，專注企業 AI 應用、系統整合與流程自動化。',
     url: 'https://chullin.tw',
     siteName: 'Joseph Chen Portfolio',
     images: [

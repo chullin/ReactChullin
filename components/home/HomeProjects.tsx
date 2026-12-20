@@ -2,9 +2,16 @@
 
 import { ExternalLink, Database, ShieldCheck, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
+import Image from 'next/image';
+import { photoSwipe } from '@/config/portfolio';
 import { useI18n } from '@/lib/i18n/I18nProvider';
 
 const projects = [
+  {
+    icon: <Image src={photoSwipe.icon} alt="" width={40} height={40} className="rounded-lg" />,
+    tags: ['iPhone', 'iPad'],
+    href: `/projects#${photoSwipe.id}`,
+  },
   {
     icon: <ShieldCheck className="text-emerald-500" />,
     tags: ["Ollama", "Dify", "Docker", "Linux"],
@@ -19,7 +26,10 @@ const projects = [
 
 export default function HomeProjects() {
   const { t, tArray } = useI18n();
-  const translatedProjects = tArray<{ title: string; category: string; description: string }>('homeProjects.items');
+  const translatedProjects = [
+    { title: photoSwipe.name, category: t('photoSwipe.status'), description: t('photoSwipe.tagline') },
+    ...tArray<{ title: string; category: string; description: string }>('homeProjects.items'),
+  ];
 
   return (
     <section className="py-32 bg-[#fafafa] overflow-hidden">
@@ -35,7 +45,7 @@ export default function HomeProjects() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {projects.map((project, index) => {
             const translated = translatedProjects[index];
 
@@ -82,7 +92,7 @@ export default function HomeProjects() {
         
         <div className="text-center mt-20">
           <Link
-            href="/blog"
+            href="/projects"
             className="inline-flex items-center gap-2 font-bold text-slate-400 hover:text-slate-900 group transition-all text-lg"
           >
             <span>{t('homeProjects.viewMore')}</span>

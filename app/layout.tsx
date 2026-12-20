@@ -21,10 +21,10 @@ const playfair = Playfair_Display({
 export const metadata = {
     metadataBase: new URL('https://chullin.tw'),
     title: {
-        default: 'Joseph Chen 陳憲億 | AI Application & Automation Engineer',
+        default: 'Joseph Chen 陳憲億 | Software Engineer',
         template: '%s | Joseph Chen'
     },
-    description: 'Joseph Chen（陳憲億）是 AI 應用與自動化工程師，專注於離線 AI 部署、智慧製造、React 與 Python 系統整合。分享深度技術筆記。',
+    description: 'Joseph Chen（陳憲億）是鴻海軟體工程師，專注企業 AI 應用、系統整合與流程自動化，並分享技術筆記。',
     keywords: ['Joseph Chen', '陳憲億', 'Joseph Chen Taiwan', 'Joseph Chen Portfolio', 'AI Application Engineer', 'Automation Engineer', 'Foxconn', '鴻海', 'Python Automation', 'React', '離線 AI', '系統重構'],
     authors: [{ name: 'Joseph Chen 陳憲億', url: 'https://chullin.tw' }],
     creator: 'Joseph Chen 陳憲億',

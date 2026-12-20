@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion';
 import { Link, Button } from '@heroui/react';
 import NextImage from 'next/image';
-import { Download, Mail } from 'lucide-react';
+import { ExternalLink, Mail } from 'lucide-react';
 import aboutPortrait from '@/src/images/about.png';
 import { useI18n } from '@/lib/i18n/I18nProvider';
 
@@ -102,11 +102,10 @@ export default function AboutHero() {
 
             <div className="flex flex-wrap gap-3">
               <a
-                href="/Chen_Sian_Yi_Resume_2026116.pdf"
-                download
+                href="https://profile.104.com.tw/profile/c71bed22-e78d-4e03-acdf-fb9c42e0076d/about"
                 className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-slate-950 px-7 text-sm font-semibold text-white shadow-[0_12px_28px_rgba(15,23,42,0.18)] transition-all duration-500 hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-950"
               >
-                <Download size={17} aria-hidden="true" />
+                <ExternalLink size={17} aria-hidden="true" />
                 {t('about.hero.resume')}
               </a>
               <div className="flex gap-2">

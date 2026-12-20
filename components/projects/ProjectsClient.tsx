@@ -17,24 +17,33 @@ import {
   Zap,
 } from 'lucide-react';
 import { motion } from 'framer-motion';
+import PhotoSwipeProject from './PhotoSwipeProject';
+import { caseImages } from '@/config/portfolio';
 import { useI18n } from '@/lib/i18n/I18nProvider';
 
 const featuredProjects = [
   {
-    image: '/assets/ollama.webp',
-    tags: ['Ollama', 'Dify', 'Docker', 'Linux', 'Offline AI'],
+    image: '/assets/portfolio/offline-ai.webp',
+    tags: ['Ollama', 'Dify', 'Docker', 'Colima', 'REST API'],
     icon: <ShieldCheck size={22} />,
     href: '/blog/ai/ep01-airgapped-intro',
   },
   {
-    image: '/assets/Tester.webp',
-    tags: ['TMS', 'Python', 'React', 'Automation', 'Traceability'],
-    icon: <Database size={22} />,
-    href: '/blog/ai/ep09-tms',
+    image: caseImages['english-reports'],
+    tags: ['Dify Workflow', 'Local LLM', 'RAG', 'Structured Output'],
+    icon: <Layers size={22} />,
+    href: '#english-reports',
+    linkLabel: 'projects.labels.details',
   },
 ];
 
 const archiveProjects = [
+  {
+    image: '/assets/Tester.webp',
+    tags: ['TMS', 'Python', 'React', 'Automation', 'Traceability'],
+    icon: <Database className="text-orange-600" size={22} />,
+    href: '/blog/ai/ep09-tms',
+  },
   {
     image: '/assets/Tester.webp',
     tags: ['Python', 'Tkinter', 'Raspberry Pi', 'Hardware Control'],
@@ -68,12 +77,20 @@ export default function ProjectsClient() {
   const featuredCopy = tArray<{
     title: string;
     kicker: string;
+    period: string;
     summary: string;
     problem: string;
     role: string;
     outcome: string;
   }>('projects.featuredItems');
-  const caseCopy = tArray<{ title: string; role: string; outcome: string; metrics?: string[] }>('projects.caseItems');
+  const caseCopy = tArray<{
+    id: keyof typeof caseImages;
+    title: string;
+    period: string;
+    role: string;
+    outcome: string;
+    metrics?: string[];
+  }>('projects.caseItems');
   const archiveCopy = tArray<{
     title: string;
     category: string;
@@ -145,7 +162,9 @@ export default function ProjectsClient() {
         </div>
       </section>
 
-      <section id="featured" className="px-6 py-20">
+      <PhotoSwipeProject />
+
+      <section id="featured" className="scroll-mt-24 px-6 py-20">
         <div className="mx-auto max-w-7xl space-y-10">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
@@ -177,7 +196,7 @@ export default function ProjectsClient() {
                         {project.icon}
                       </div>
                       <div>
-                        <p className="text-[10px] font-black uppercase tracking-[0.24em] text-orange-500">{copy.kicker}</p>
+                        <p className="text-[10px] font-black uppercase tracking-[0.24em] text-orange-500">{copy.kicker} · {copy.period}</p>
                         <h3 className="mt-2 text-3xl font-black tracking-tight text-slate-950">{copy.title}</h3>
                       </div>
                     </div>
@@ -209,7 +228,7 @@ export default function ProjectsClient() {
                       href={project.href}
                       className="inline-flex items-center gap-2 text-sm font-black uppercase tracking-[0.16em] text-orange-700 transition-colors hover:text-orange-900"
                     >
-                      {t('projects.labels.read')}
+                      {t(project.linkLabel ?? 'projects.labels.read')}
                       <ArrowRight size={16} />
                     </Link>
                   </div>
@@ -217,16 +236,16 @@ export default function ProjectsClient() {
                   <div className="relative flex min-h-[320px] items-center justify-center overflow-hidden bg-orange-50/45 p-8 lg:p-10">
                     <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-rose-100/60 blur-3xl" />
                     <div className="absolute -bottom-20 left-8 h-52 w-52 rounded-full bg-orange-200/45 blur-3xl" />
-                    <div className="relative h-full min-h-[260px] w-full max-w-[440px]">
+                    <a href={project.image} className="relative block h-full min-h-[260px] w-full max-w-[440px] rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-700">
                       <NextImage
                         src={project.image}
-                        alt={copy.title}
+                        alt={`${t('projects.labels.diagram')} · ${copy.title}`}
                         fill
                         sizes="(max-width: 1024px) 90vw, 440px"
                         className="rounded-2xl bg-white object-contain p-5 shadow-2xl ring-1 ring-orange-100/70 transition-transform duration-700 group-hover:scale-[1.025]"
                         priority={index === 0}
                       />
-                    </div>
+                    </a>
                   </div>
                 </div>
               </motion.article>
@@ -238,7 +257,17 @@ export default function ProjectsClient() {
             <h2 className="text-2xl font-black tracking-tight text-slate-950">{t('projects.caseDetailsTitle')}</h2>
             <div className="grid gap-4 md:grid-cols-2">
               {caseCopy.map((item) => (
-                <article key={item.title} className="rounded-2xl border border-slate-200 bg-white p-6">
+                <article key={item.id} id={item.id} className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6">
+                  <a href={caseImages[item.id]} className="relative mb-5 block aspect-video overflow-hidden rounded-xl bg-slate-50 ring-1 ring-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-700">
+                    <NextImage
+                      src={caseImages[item.id]}
+                      alt={`${t('projects.labels.diagram')} · ${item.title}`}
+                      fill
+                      sizes="(max-width: 767px) 90vw, 550px"
+                      className="object-contain"
+                    />
+                  </a>
+                  <p className="mb-2 text-xs font-semibold text-slate-600">{item.period}</p>
                   <h3 className="text-xl font-bold text-slate-950">{item.title}</h3>
                   <dl className="mt-4 space-y-3 text-sm leading-relaxed text-slate-600">
                     <div>
@@ -312,6 +341,12 @@ export default function ProjectsClient() {
                     </div>
                   </div>
                   <p className="text-sm font-medium leading-relaxed text-slate-500">{copy.description}</p>
+                  {project.href && (
+                    <Link href={project.href} className="inline-flex items-center gap-2 text-sm font-bold text-orange-700 hover:underline">
+                      {t('projects.labels.read')}
+                      <ArrowRight size={16} aria-hidden="true" />
+                    </Link>
+                  )}
                   <div className="mt-auto flex flex-wrap gap-2 pt-2">
                     {project.tags.map((tag) => (
                       <span key={tag} className="rounded-full bg-slate-100 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-slate-500">
