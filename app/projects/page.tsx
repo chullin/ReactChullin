@@ -3,7 +3,7 @@ import ProjectsClient from '@/components/projects/ProjectsClient';
 
 export const metadata: Metadata = {
   title: '專案作品 精選實戰 | 陳憲億 Joseph Chen',
-  description: '陳憲億（Joseph Chen）的作品集，收錄企業離線 AI 平台、結構化英文報告生成、Issue 語意查重、AI Agent、測試自動化與 iOS App 相簿散步。',
+  description: '陳憲億（Joseph Chen）的作品集，收錄企業離線 AI 平台、結構化英文報告生成、Issue 語意查重、AI Agent、測試自動化與 iOS App 漫步回憶。',
   keywords: [
     'Joseph Chen',
     '陳憲億',

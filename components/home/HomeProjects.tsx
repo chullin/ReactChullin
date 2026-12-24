@@ -1,6 +1,6 @@
 'use client';
 
-import { ExternalLink, Database, ShieldCheck, ArrowRight } from 'lucide-react';
+import { ExternalLink, Bot, ShieldCheck, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { photoSwipe } from '@/config/portfolio';
@@ -14,13 +14,13 @@ const projects = [
   },
   {
     icon: <ShieldCheck className="text-emerald-500" />,
-    tags: ["Ollama", "Dify", "Docker", "Linux"],
-    href: "/blog/ai/ep01-airgapped-intro",
+    tags: ['Ollama', 'Dify', 'Docker', 'Colima'],
+    href: '/projects#featured',
   },
   {
-    icon: <Database className="text-orange-600" />,
-    tags: ["FastAPI", "PostgreSQL", "React", "Python"],
-    href: "/blog/ai/ep09-tms",
+    icon: <Bot className="text-orange-600" />,
+    tags: ['Electron', 'Local LLM', 'MCP'],
+    href: '/projects#wagent',
   },
 ];
 

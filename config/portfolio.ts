@@ -1,8 +1,8 @@
 export const photoSwipe = {
-  name: '相簿散步',
+  name: '漫步回憶',
   id: 'photoswipe',
   icon: '/assets/portfolio/photoswipe-icon.webp',
-  storeUrl: 'https://apps.apple.com/tw/app/%E7%9B%B8%E7%B0%BF%E6%95%A3%E6%AD%A5/id6846767915',
+  storeUrl: 'https://apps.apple.com/tw/app/%E6%BC%AB%E6%AD%A5%E5%9B%9E%E6%86%B6/id6846767915',
   screenshots: [
     { key: 'timeline', src: '/assets/portfolio/photoswipe-timeline.webp' },
     { key: 'review', src: '/assets/portfolio/photoswipe-review.webp' },

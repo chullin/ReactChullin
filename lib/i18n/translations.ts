@@ -167,18 +167,18 @@ export const translations = {
     homeProjects: {
       titlePrefix: '精選專案',
       titleAccent: 'Featured Projects',
-      subtitle: '從企業離線 AI 與測試管理系統，到已上架的 iOS 相簿整理工具。',
+      subtitle: 'iOS 相簿整理工具、企業離線 AI 平台，以及自建的 AI Agent。',
       viewMore: '查看所有作品',
       items: [
         {
-          title: '隔離網路 AI 部署',
+          title: '企業離線 AI 平台建置與系統整合',
           category: 'AI 基礎設施',
           description: '使用 Ollama、Dify、Docker 與 Colima 建置離線 AI 平台，並與團隊將本地模型與工作流整合至既有測試管理系統。',
         },
         {
-          title: '測試管理系統（TMS）',
-          category: '自動化',
-          description: '參與既有測試管理系統的需求分析、功能規劃及部分功能開發，並與團隊合作串接 Dify API。',
+          title: 'WaGenT',
+          category: '自建 AI Agent',
+          description: '以 Electron 打造的 AI Agent 原型，驗證本地模型呼叫 MCP 工具及操作 Excel 的流程。',
         },
       ],
     },
@@ -563,18 +563,18 @@ export const translations = {
     homeProjects: {
       titlePrefix: 'Featured',
       titleAccent: 'Projects',
-      subtitle: 'Enterprise offline AI, test management, and a photo organizer available on the App Store.',
+      subtitle: 'An iOS photo organizer, an enterprise offline AI platform, and a custom AI agent.',
       viewMore: 'View all projects',
       items: [
         {
-          title: 'Air-gapped AI Deployment',
+          title: 'Enterprise Offline AI Platform and Integration',
           category: 'AI Infrastructure',
           description: 'Built an offline AI platform with Ollama, Dify, Docker, and Colima. Worked with the team to integrate local models and workflows into the existing Test Management System.',
         },
         {
-          title: 'Test Management System (TMS)',
-          category: 'Automation',
-          description: 'Contributed to requirements analysis, feature planning, and development of selected features for the existing Test Management System. Worked with the team to integrate the Dify API.',
+          title: 'WaGenT',
+          category: 'Custom AI Agent',
+          description: 'An Electron-based AI agent prototype that tests local model calls to MCP tools and Excel workflows.',
         },
       ],
     },
