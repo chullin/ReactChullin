@@ -39,7 +39,7 @@ const featuredProjects = [
 
 const archiveProjects = [
   {
-    image: '/assets/portfolio/tms-workflow.webp',
+    image: '/assets/portfolio/tms-interface.webp',
     tags: ['TMS', 'Python', 'React', 'Automation', 'Traceability'],
     icon: <Database className="text-orange-600" size={22} />,
     href: '/blog/ai/ep09-tms',
